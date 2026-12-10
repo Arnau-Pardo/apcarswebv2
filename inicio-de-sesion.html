@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Área Privada Cliente · APCars</title>
+  <meta name="description" content="Accede a tu área privada de cliente en APCars para consultar el rastreo GPS en vivo y la documentación legal de tu vehículo.">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .ap-brand-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 1px;
+      background-color: var(--accent);
+      margin-left: 1px;
+    }
+
+    .ap-auth-card {
+      width: 100%;
+      max-width: 520px;
+      margin-inline: auto;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.5rem, 4.5vw, 2.25rem);
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .ap-auth-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+    }
+
+    .ap-back-link {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--badge-text);
+    }
+
+    .ap-back-link:hover {
+      color: var(--text-primary);
+    }
+
+    .ap-auth-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .ap-secure-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.38rem 0.85rem;
+      border-radius: var(--radius-pill);
+      background-color: #172844;
+      border: 1px solid #355894;
+      color: #e0ecff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .ap-secure-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: #86efac;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body class="ap-section--deep">
+  <main class="ap-centered-page">
+    <div class="ap-container">
+      <section class="ap-auth-card" aria-labelledby="login-heading">
+        <div class="ap-auth-topbar">
+          <a href="index.html" class="ap-brand" aria-label="APCars Inicio">
+            <span><strong>AP</strong><span style="font-weight: 400;">Cars</span><span class="ap-brand-dot"></span></span>
+          </a>
+          <a href="index.html" class="ap-back-link">← Volver al inicio</a>
+        </div>
+
+        <div class="ap-auth-header">
+          <h1 id="login-heading" class="ap-h3" style="margin: 0;">Área privada cliente</h1>
+          <span class="ap-secure-pill">
+            <span class="ap-secure-dot" aria-hidden="true"></span>
+            <span>Conexión segura</span>
+          </span>
+        </div>
+
+        <p class="ap-text-secondary" style="margin: 0; font-size: 0.92rem;">
+          Introduce tus credenciales para consultar en tiempo real el seguimiento GPS y la documentación de tu importación.
+        </p>
+
+        <form id="login-form" action="index.html#area-privada" method="post" class="ap-form" novalidate>
+          <div class="ap-field">
+            <label for="l-user" class="ap-label">Nombre de usuario o correo electrónico *</label>
+            <input
+              id="l-user"
+              name="usuario"
+              type="text"
+              class="ap-input"
+              required
+              autocomplete="username"
+              placeholder="Ej: carlos.mendoza o cliente@ejemplo.com"
+            >
+          </div>
+
+          <div class="ap-field">
+            <label for="l-pass" class="ap-label">Contraseña *</label>
+            <input
+              id="l-pass"
+              name="password"
+              type="password"
+              class="ap-input"
+              required
+              autocomplete="current-password"
+              placeholder="Introduce tu contraseña"
+            >
+          </div>
+
+          <div id="l-error" class="ap-alert ap-alert--error" role="alert" aria-live="polite"></div>
+
+          <button type="submit" class="ap-btn ap-btn--primary ap-btn--lg ap-btn--full">
+            Iniciar sesión ↗
+          </button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const form = document.getElementById('login-form');
+      const userInput = document.getElementById('l-user');
+      const passInput = document.getElementById('l-pass');
+      const errBox = document.getElementById('l-error');
+
+      function showError(msg) {
+        if (!errBox) return;
+        errBox.textContent = msg;
+        errBox.classList.add('is-visible');
+      }
+
+      function clearError() {
+        if (!errBox) return;
+        errBox.textContent = '';
+        errBox.classList.remove('is-visible');
+      }
+
+      if (!form) return;
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        clearError();
+
+        const rawUser = (userInput ? userInput.value : '').trim();
+        const rawPass = (passInput ? passInput.value : '').trim();
+
+        if (!rawUser) {
+          showError('Por favor, introduce tu nombre de usuario o correo electrónico.');
+          if (userInput) userInput.focus();
+          return;
+        }
+
+        if (!rawPass) {
+          showError('Por favor, introduce tu contraseña para acceder al área privada.');
+          if (passInput) passInput.focus();
+          return;
+        }
+
+        const baseName = rawUser.includes('@') ? rawUser.split('@')[0] : rawUser;
+        const cleanName = baseName.replace(/[._-]+/g, ' ').trim() || 'Cliente';
+        const displayName = cleanName
+          .split(/\s+/)
+          .map(function (word) {
+            return word.charAt(0).toUpperCase() + word.slice(1);
+          })
+          .join(' ');
+
+        try {
+          sessionStorage.setItem('apcars_user', displayName);
+          sessionStorage.setItem(
+            'apcars_session',
+            JSON.stringify({
+              usuario: displayName,
+              expediente: 'APC-2026-084',
+              acceso: new Date().toISOString()
+            })
+          );
+        } catch (_) {}
+
+        window.location.href = 'index.html#area-privada';
+      });
+    })();
+  </script>
+</body>
+</html>

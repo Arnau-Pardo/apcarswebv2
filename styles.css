@@ -1,0 +1,1202 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Paleta oscura original Figma APCars */
+  --bg-deep: #0b0d10;
+  --bg-main: #101215;
+  --bg-surface: #14171c;
+  --bg-elevated: #191d23;
+
+  --border-color: #303640;
+
+  --accent: #2864ff;
+  --accent-hover: #1e54e6;
+  --accent-glow: rgba(40, 100, 255, 0.24);
+
+  --badge-bg: #172844;
+  --badge-text: #94b5ff;
+
+  --text-primary: #f5f7fa;
+  --text-secondary: #a2aab8;
+  --text-muted: #717d8d;
+
+  --success-bg: rgba(34, 197, 94, 0.12);
+  --success-border: rgba(34, 197, 94, 0.35);
+  --success-text: #86efac;
+
+  --error-bg: rgba(239, 68, 68, 0.12);
+  --error-border: rgba(239, 68, 68, 0.35);
+  --error-text: #fca5a5;
+
+  /* Tipografías */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Radios y transiciones */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --transition: 0.2s ease;
+}
+
+/* ==========================================================================
+   1. Reset y Base Fluida (Sin overflow: hidden que recorte contenido)
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+body.ap-modal-open {
+  overflow: hidden;
+}
+
+main {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* ==========================================================================
+   2. Contenedores y Estructura Responsive (Sin anchos fijos rígidos)
+   ========================================================================== */
+.ap-container {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+}
+
+.ap-container--narrow {
+  max-width: 780px;
+}
+
+.ap-container--auth {
+  max-width: 460px;
+}
+
+.ap-section {
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+}
+
+.ap-section--surface {
+  background-color: var(--bg-surface);
+  border-block: 1px solid var(--border-color);
+}
+
+.ap-section--deep {
+  background-color: var(--bg-deep);
+}
+
+.ap-centered-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+/* ==========================================================================
+   3. Tipografía, Encabezados y Badges
+   ========================================================================== */
+h1,
+h2,
+h3,
+h4 {
+  margin-top: 0;
+  color: var(--text-primary);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+}
+
+.ap-h1 {
+  font-size: clamp(1.9rem, 4.2vw, 3.25rem);
+  font-weight: 700;
+  margin-bottom: 1.1rem;
+}
+
+.ap-h2 {
+  font-size: clamp(1.55rem, 3vw, 2.35rem);
+  font-weight: 700;
+  margin-bottom: 0.85rem;
+}
+
+.ap-h3 {
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.ap-lead {
+  color: var(--text-secondary);
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  margin-top: 0;
+  margin-bottom: 1.75rem;
+  max-width: 62ch;
+}
+
+.ap-text-secondary {
+  color: var(--text-secondary);
+}
+
+.ap-text-muted {
+  color: var(--text-muted);
+}
+
+.ap-mono {
+  font-family: var(--font-mono);
+}
+
+.ap-section-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.ap-section-header--between {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.ap-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--badge-bg);
+  color: var(--badge-text);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid rgba(148, 181, 255, 0.18);
+  max-width: 100%;
+}
+
+/* ==========================================================================
+   4. Cabecera y Navegación Principal
+   ========================================================================== */
+.ap-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(11, 13, 16, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.ap-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  min-height: 72px;
+  padding-block: 0.65rem;
+}
+
+.ap-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.ap-brand-accent {
+  color: var(--accent);
+}
+
+.ap-nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.ap-nav-menu {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.ap-nav-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ap-nav-link {
+  font-size: 0.925rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.ap-nav-link:hover,
+.ap-nav-link.is-active {
+  color: var(--text-primary);
+}
+
+.ap-nav-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* ==========================================================================
+   5. Botones
+   ========================================================================== */
+.ap-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.35rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition),
+    color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.ap-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.ap-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ap-btn--primary {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+.ap-btn--primary:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.ap-btn--secondary {
+  background-color: var(--bg-elevated);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.ap-btn--secondary:hover:not(:disabled) {
+  border-color: var(--text-muted);
+  background-color: #21262e;
+}
+
+.ap-btn--ghost {
+  background-color: transparent;
+  border-color: var(--border-color);
+  color: var(--text-secondary);
+}
+
+.ap-btn--ghost:hover:not(:disabled) {
+  color: var(--text-primary);
+  border-color: var(--text-secondary);
+}
+
+.ap-btn--sm {
+  padding: 0.52rem 0.95rem;
+  font-size: 0.85rem;
+}
+
+.ap-btn--lg {
+  padding: 0.9rem 1.65rem;
+  font-size: 1rem;
+}
+
+.ap-btn--full {
+  width: 100%;
+}
+
+.ap-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+/* ==========================================================================
+   6. Grids de Contenido: Hero, Revisión in situ, Búsqueda a la carta y Stock
+   ========================================================================== */
+.ap-split-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+.ap-media-frame {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  overflow: hidden;
+}
+
+.ap-media-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ap-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.ap-kpi-value {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.ap-kpi-label {
+  font-size: 0.825rem;
+  color: var(--text-muted);
+}
+
+/* Listas de verificación (Revisión in situ / Proceso) */
+.ap-feature-list {
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+  margin: 1.5rem 0 2rem;
+  padding: 0;
+}
+
+.ap-feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+}
+
+.ap-feature-bullet {
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background-color: var(--badge-bg);
+  color: var(--badge-text);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Catálogo de vehículos en stock */
+.ap-catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+  gap: 1.5rem;
+}
+
+.ap-car-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.ap-car-card:hover {
+  border-color: #454e5d;
+  transform: translateY(-2px);
+}
+
+.ap-car-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background-color: var(--bg-deep);
+  border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
+  overflow: hidden;
+}
+
+.ap-car-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ap-car-badge-pos {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+}
+
+.ap-car-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.35rem;
+  gap: 0.9rem;
+}
+
+.ap-car-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.ap-car-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.65rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ap-car-spec-tag {
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.ap-car-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.ap-car-price {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Pasos / Tarjetas informativas */
+.ap-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 1.25rem;
+}
+
+.ap-info-card {
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+}
+
+.ap-step-num {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--badge-text);
+  background-color: var(--badge-bg);
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  margin-bottom: 0.85rem;
+}
+
+/* ==========================================================================
+   7. Formularios, Filas con flex-wrap y Chips (.ap-chip)
+   ========================================================================== */
+.ap-panel {
+  width: 100%;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+}
+
+.ap-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.ap-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.1rem;
+  width: 100%;
+}
+
+.ap-form-row > .ap-field {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.ap-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.ap-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.ap-label-optional {
+  color: var(--text-muted);
+  font-weight: 400;
+  font-size: 0.8rem;
+}
+
+.ap-input,
+.ap-select,
+.ap-textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 0.78rem 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.ap-input::placeholder,
+.ap-textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.ap-input:focus,
+.ap-select:focus,
+.ap-textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.ap-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.ap-field-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* Contenedor de chips y .ap-chip con flex-wrap obligatorio */
+.ap-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.ap-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.3;
+  cursor: pointer;
+  user-select: none;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  transition: background-color var(--transition), border-color var(--transition),
+    color var(--transition);
+}
+
+.ap-chip input[type="checkbox"],
+.ap-chip input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.ap-chip:hover {
+  border-color: var(--text-muted);
+  color: var(--text-primary);
+}
+
+.ap-chip.is-active,
+.ap-chip[aria-pressed="true"],
+.ap-chip:has(input:checked) {
+  background-color: var(--badge-bg);
+  border-color: var(--accent);
+  color: var(--badge-text);
+}
+
+/* Alertas de respuesta API y Estados */
+.ap-alert {
+  display: none;
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.ap-alert.is-visible {
+  display: block;
+}
+
+.ap-alert--success {
+  background-color: var(--success-bg);
+  border: 1px solid var(--success-border);
+  color: var(--success-text);
+}
+
+.ap-alert--error {
+  background-color: var(--error-bg);
+  border: 1px solid var(--error-border);
+  color: var(--error-text);
+}
+
+/* Tarjetas de confirmación (confirmacion.html / confirmacion-2.html) */
+.ap-status-card {
+  width: 100%;
+  max-width: 540px;
+  margin-inline: auto;
+  text-align: center;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.75rem, 5vw, 3rem);
+}
+
+.ap-status-icon {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 1.35rem;
+  border-radius: 50%;
+  background-color: var(--badge-bg);
+  border: 1px solid rgba(148, 181, 255, 0.28);
+  color: var(--badge-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   8. Área Cliente y Documentación del Vehículo (Grid/Flex sin position: absolute)
+   ========================================================================== */
+.ap-doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+  align-items: start;
+}
+
+.ap-vehicle-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.ap-vehicle-photo {
+  aspect-ratio: 16 / 10;
+  background-color: var(--bg-deep);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.ap-vehicle-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ap-vehicle-details {
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.ap-vehicle-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.ap-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.ap-meta-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ap-meta-value {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+/* Lista limpia de documentos PDF */
+.ap-doc-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.ap-doc-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ap-doc-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.ap-doc-item:hover {
+  border-color: #465062;
+  background-color: var(--bg-elevated);
+}
+
+.ap-doc-main {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.ap-doc-icon {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+}
+
+.ap-doc-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.ap-doc-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.ap-doc-title {
+  margin: 0;
+  font-size: 0.975rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.ap-doc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.ap-doc-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+/* ==========================================================================
+   9. Footer y Modales Legales
+   ========================================================================== */
+.ap-footer {
+  background-color: var(--bg-deep);
+  border-top: 1px solid var(--border-color);
+  padding-block: 3rem 2rem;
+  margin-top: auto;
+}
+
+.ap-footer-top {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.ap-footer-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.9rem;
+}
+
+.ap-footer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.ap-footer-list a:hover {
+  color: var(--text-primary);
+}
+
+.ap-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.ap-legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.ap-legal-trigger {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--transition);
+}
+
+.ap-legal-trigger:hover {
+  color: var(--text-primary);
+}
+
+/* Modales Legales Accesibles */
+.ap-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.75rem, 3vw, 1.5rem);
+  background-color: rgba(11, 13, 16, 0.82);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--transition), visibility var(--transition);
+}
+
+.ap-modal.is-open,
+.ap-modal[aria-hidden="false"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.ap-modal-dialog {
+  width: 100%;
+  max-width: 680px;
+  max-height: min(86vh, 760px);
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+}
+
+.ap-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.2rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.ap-modal-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.ap-modal-close {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-elevated);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.ap-modal-close:hover {
+  color: var(--text-primary);
+  border-color: var(--text-muted);
+}
+
+.ap-modal-body {
+  padding: 1.5rem;
+  overflow-y: auto;
+  color: var(--text-secondary);
+  font-size: 0.925rem;
+  line-height: 1.7;
+}
+
+.ap-modal-body h3,
+.ap-modal-body h4 {
+  color: var(--text-primary);
+  font-size: 1rem;
+  margin-top: 1.25rem;
+  margin-bottom: 0.45rem;
+}
+
+.ap-modal-body h3:first-child,
+.ap-modal-body h4:first-child {
+  margin-top: 0;
+}
+
+.ap-modal-body p,
+.ap-modal-body ul {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.ap-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  background-color: var(--bg-deep);
+  border-top: 1px solid var(--border-color);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+/* ==========================================================================
+   10. Adaptación Portátil, Tablet y Móvil (375px – 430px)
+   ========================================================================== */
+@media (max-width: 960px) {
+  .ap-split-grid,
+  .ap-doc-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .ap-nav-toggle {
+    display: inline-flex;
+  }
+
+  .ap-nav-menu {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    padding-top: 0.85rem;
+    padding-bottom: 0.5rem;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .ap-nav-menu.is-open {
+    display: flex;
+  }
+
+  .ap-nav-links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+  }
+
+  .ap-nav-actions {
+    width: 100%;
+  }
+
+  .ap-nav-actions .ap-btn {
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Evita zoom automático en iOS Safari (375px-430px) al enfocar campos */
+  .ap-input,
+  .ap-select,
+  .ap-textarea {
+    font-size: 1rem;
+  }
+
+  .ap-btn-group .ap-btn {
+    width: 100%;
+  }
+
+  .ap-vehicle-meta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ap-doc-item {
+    padding: 1rem;
+  }
+
+  .ap-doc-actions {
+    width: 100%;
+  }
+
+  .ap-doc-actions .ap-btn {
+    width: 100%;
+  }
+
+  .ap-modal-header,
+  .ap-modal-body,
+  .ap-modal-footer {
+    padding-inline: 1.1rem;
+  }
+}

@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentación Legal del Vehículo · APCars</title>
+  <meta name="description" content="Consulta y descarga los certificados legales verificados de tu vehículo importado con APCars.">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .ap-brand-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 1px;
+      background-color: var(--accent);
+      margin-left: 1px;
+    }
+
+    .ap-doc-page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.5rem;
+      margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .ap-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--badge-text);
+    }
+
+    .ap-back-link:hover {
+      color: var(--text-primary);
+    }
+
+    .ap-delivery-box {
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .ap-delivery-date {
+      font-family: var(--font-mono);
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #86efac;
+    }
+
+    .ap-doc-item--interactive {
+      cursor: pointer;
+    }
+
+    .ap-doc-item--interactive:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .ap-doc-item.is-downloaded {
+      border-color: rgba(134, 239, 172, 0.45);
+    }
+
+    .ap-doc-status {
+      color: #86efac;
+    }
+
+    .ap-doc-footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.25rem;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+    }
+
+    .ap-privacy-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- CABECERA SIMPLE -->
+  <header class="ap-header">
+    <div class="ap-container ap-navbar">
+      <a href="index.html" class="ap-brand" aria-label="APCars Inicio">
+        <span><strong>AP</strong><span style="font-weight: 400;">Cars</span><span class="ap-brand-dot"></span></span>
+      </a>
+      <div class="ap-nav-actions">
+        <a href="index.html#area-privada" class="ap-back-link">← Volver a mi importación</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="ap-section">
+    <div class="ap-container">
+      <!-- ENCABEZADO DEL EXPEDIENTE -->
+      <div class="ap-doc-page-header">
+        <div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-bottom: 0.65rem;">
+            <span class="ap-badge">● Expediente verificado</span>
+            <span class="ap-mono ap-text-muted" style="font-size: 0.8rem;">EXP. APC-2026-084</span>
+          </div>
+          <h1 class="ap-h2" style="margin-bottom: 0.35rem;">Documentación legal del vehículo</h1>
+          <p class="ap-text-secondary" style="margin: 0;">
+            Todos los trámites, contratos y certificados oficiales de tu importación, listos para descargar.
+          </p>
+        </div>
+
+        <button id="download-all-top-btn" type="button" class="ap-btn ap-btn--primary">
+          Descargar todo (6 PDF) ↓
+        </button>
+      </div>
+
+      <!-- LAYOUT CSS GRID Y FLEXBOX 100% RESPONSIVE -->
+      <div class="ap-doc-layout">
+        <!-- RESUMEN DEL VEHÍCULO DEL CLIENTE -->
+        <aside class="ap-vehicle-card" aria-label="Resumen del vehículo en importación">
+          <div class="ap-vehicle-photo">
+            <img
+              src="assets/images/ec2d53fc03281f102b5888dd5b34e9ce56d24b49.jpg"
+              alt="Fotografía exterior del Mercedes-Benz C 200 AMG Line gris grafito del cliente"
+            >
+          </div>
+
+          <div class="ap-vehicle-details">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;">
+              <span class="ap-badge">TU VEHÍCULO</span>
+              <span class="ap-mono ap-text-muted" style="font-size: 0.76rem;">Etapa 2 de 4 · En tránsito</span>
+            </div>
+
+            <div>
+              <h2 class="ap-h3" style="margin-bottom: 0.2rem;">Mercedes-Benz C 200</h2>
+              <p class="ap-text-secondary" style="margin: 0; font-size: 0.9rem;">AMG Line · 2021 · Gris grafito</p>
+            </div>
+
+            <div class="ap-delivery-box">
+              <span class="ap-meta-label">Entrega estimada en concesionario</span>
+              <span class="ap-delivery-date">12 de diciembre de 2026</span>
+              <span class="ap-text-secondary" style="font-size: 0.8rem;">Barcelona · Transporte 100 % asegurado</span>
+            </div>
+
+            <div class="ap-vehicle-meta-grid">
+              <div class="ap-meta-item">
+                <span class="ap-meta-label">Compra y peritaje</span>
+                <span class="ap-meta-value">7 dic 2026</span>
+              </div>
+              <div class="ap-meta-item">
+                <span class="ap-meta-label">ITV programada</span>
+                <span class="ap-meta-value">11 dic 2026</span>
+              </div>
+              <div class="ap-meta-item">
+                <span class="ap-meta-label">Origen</span>
+                <span class="ap-meta-value">Múnich, DE</span>
+              </div>
+              <div class="ap-meta-item">
+                <span class="ap-meta-label">Destino</span>
+                <span class="ap-meta-value">Barcelona, ES</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- LISTA DE 6 DOCUMENTOS LEGALES DISTINTOS -->
+        <section class="ap-doc-panel" aria-label="Listado de certificados legales en PDF">
+          <ul class="ap-doc-list">
+            <!-- Documento 1 -->
+            <li
+              class="ap-doc-item ap-doc-item--interactive"
+              data-filename="01_COC_Mercedes_Benz_C200_APC-2026-084.pdf"
+              data-title="Certificado de Conformidad Europeo (COC)."
+              data-date="6 dic 2026"
+              data-ref="COC-DE-2026-8841"
+            >
+              <div class="ap-doc-main">
+                <div class="ap-doc-icon">
+                  <img
+                    src="assets/images/0fda53c5030e322a277e0178071dbb1d42a57e46.png"
+                    alt="Icono PDF del Certificado de Conformidad Europeo (COC)"
+                  >
+                </div>
+                <div class="ap-doc-info">
+                  <h3 class="ap-doc-title">Certificado de Conformidad Europeo (COC).</h3>
+                  <div class="ap-doc-meta">
+                    <span class="ap-doc-status">✓ Verificado</span>
+                    <span>6 dic 2026</span>
+                    <span>PDF · Homologación UE</span>
+                  </div>
+                </div>
+              </div>
+              <div class="ap-doc-actions">
+                <button type="button" class="ap-btn ap-btn--secondary ap-btn--sm ap-doc-download-btn">
+                  Descargar PDF
+                </button>
+              </div>
+            </li>
+
+            <!-- Documento 2 -->
+            <li
+              class="ap-doc-item ap-doc-item--interactive"
+              data-filename="02_Contrato_Compraventa_Firmado_APC-2026-084.pdf"
+              data-title="Contrato de compraventa internacional firmado."
+              data-date="7 dic 2026"
+              data-ref="CTR-MUC-2026-084"
+            >
+              <div class="ap-doc-main">
+                <div class="ap-doc-icon">
+                  <img
+                    src="assets/images/0fda53c5030e322a277e0178071dbb1d42a57e46.png"
+                    alt="Icono PDF del contrato de compraventa internacional firmado"
+                  >
+                </div>
+                <div class="ap-doc-info">
+                  <h3 class="ap-doc-title">Contrato de compraventa internacional firmado.</h3>
+                  <div class="ap-doc-meta">
+                    <span class="ap-doc-status">✓ Firmado</span>
+                    <span>7 dic 2026</span>
+                    <span>PDF · Factura IVA incluido</span>
+                  </div>
+                </div>
+              </div>
+              <div class="ap-doc-actions">
+                <button type="button" class="ap-btn ap-btn--secondary ap-btn--sm ap-doc-download-btn">
+                  Descargar PDF
+                </button>
+              </div>
+            </li>
+
+            <!-- Documento 3 -->
+            <li
+              class="ap-doc-item ap-doc-item--interactive"
+              data-filename="03_Documentacion_Alemana_Teil_I_II_APC-2026-084.pdf"
+              data-title="Documentación original alemana (Teil I y Teil II)."
+              data-date="7 dic 2026"
+              data-ref="ZUL-BY-2026-1192"
+            >
+              <div class="ap-doc-main">
+                <div class="ap-doc-icon">
+                  <img
+                    src="assets/images/0fda53c5030e322a277e0178071dbb1d42a57e46.png"
+                    alt="Icono PDF de la documentación original alemana Teil I y Teil II"
+                  >
+                </div>
+                <div class="ap-doc-info">
+                  <h3 class="ap-doc-title">Documentación original alemana (Teil I y Teil II).</h3>
+                  <div class="ap-doc-meta">
+                    <span class="ap-doc-status">✓ Compulsado</span>
+                    <span>7 dic 2026</span>
+                    <span>PDF · Zulassungsbescheinigung</span>
+                  </div>
+                </div>
+              </div>
+              <div class="ap-doc-actions">
+                <button type="button" class="ap-btn ap-btn--secondary ap-btn--sm ap-doc-download-btn">
+                  Descargar PDF
+                </button>
+              </div>
+            </li>
+
+            <!-- Documento 4 -->
+            <li
+              class="ap-doc-item ap-doc-item--interactive"
+              data-filename="04_Libro_Mantenimiento_Oficial_APC-2026-084.pdf"
+              data-title="Libro oficial de mantenimiento electrónico."
+              data-date="7 dic 2026"
+              data-ref="DSB-MB-2026-4402"
+            >
+              <div class="ap-doc-main">
+                <div class="ap-doc-icon">
+                  <img
+                    src="assets/images/0fda53c5030e322a277e0178071dbb1d42a57e46.png"
+                    alt="Icono PDF del libro oficial de mantenimiento electrónico"
+                  >
+                </div>
+                <div class="ap-doc-info">
+                  <h3 class="ap-doc-title">Libro oficial de mantenimiento electrónico.</h3>
+                  <div class="ap-doc-meta">
+                    <span class="ap-doc-status">✓ Auditado</span>
+                    <span>7 dic 2026</span>
+                    <span>PDF · Historial Mercedes-Benz</span>
+                  </div>
+                </div>
+              </div>
+              <div class="ap-doc-actions">
+                <button type="button" class="ap-btn ap-btn--secondary ap-btn--sm ap-doc-download-btn">
+                  Descargar PDF
+                </button>
+              </div>
+            </li>
+
+            <!-- Documento 5 (Distinto, sin duplicar la documentación alemana) -->
+            <li
+              class="ap-doc-item ap-doc-item--interactive"
+              data-filename="05_Informe_Peritaje_In_Situ_Ficha_Reducida_APC-2026-084.pdf"
+              data-title="Informe de peritaje técnico in situ y ficha reducida."
+              data-date="8 dic 2026"
+              data-ref="PER-DE-2026-084"
+            >
+              <div class="ap-doc-main">
+                <div class="ap-doc-icon">
+                  <img
+                    src="assets/images/0fda53c5030e322a277e0178071dbb1d42a57e46.png"
+                    alt="Icono PDF del informe de peritaje técnico in situ y ficha reducida"
+                  >
+                </div>
+                <div class="ap-doc-info">
+                  <h3 class="ap-doc-title">Informe de peritaje técnico in situ y ficha reducida.</h3>
+                  <div class="ap-doc-meta">
+                    <span class="ap-doc-status">✓ Aprobado</span>
+                    <span>8 dic 2026</span>
+                    <span>PDF · Diagnosis OBD y espesores</span>
+                  </div>
+                </div>
+              </div>
+              <div class="ap-doc-actions">
+                <button type="button" class="ap-btn ap-btn--secondary ap-btn--sm ap-doc-download-btn">
+                  Descargar PDF
+                </button>
+              </div>
+            </li>
+
+            <!-- Documento 6 ("impuestos" en minúscula) -->
+            <li
+              class="ap-doc-item ap-doc-item--interactive"
+              data-filename="06_Justificante_Liquidacion_Impuestos_APC-2026-084.pdf"
+              data-title="Justificante de liquidación de impuestos y tasas."
+              data-date="9 dic 2026"
+              data-ref="AEAT-576-2026-084"
+            >
+              <div class="ap-doc-main">
+                <div class="ap-doc-icon">
+                  <img
+                    src="assets/images/0fda53c5030e322a277e0178071dbb1d42a57e46.png"
+                    alt="Icono PDF del justificante de liquidación de impuestos y tasas"
+                  >
+                </div>
+                <div class="ap-doc-info">
+                  <h3 class="ap-doc-title">Justificante de liquidación de impuestos y tasas.</h3>
+                  <div class="ap-doc-meta">
+                    <span class="ap-doc-status">✓ Liquidado</span>
+                    <span>9 dic 2026</span>
+                    <span>PDF · AEAT Modelo 576 y tasas DGT</span>
+                  </div>
+                </div>
+              </div>
+              <div class="ap-doc-actions">
+                <button type="button" class="ap-btn ap-btn--secondary ap-btn--sm ap-doc-download-btn">
+                  Descargar PDF
+                </button>
+              </div>
+            </li>
+          </ul>
+
+          <!-- BARRA INFERIOR DE DESCARGA COMPLETA -->
+          <div class="ap-doc-footer-bar">
+            <p class="ap-privacy-note">
+              Estos documentos contienen información confidencial asociada al expediente <strong>APC-2026-084</strong>. No los compartas con terceros no autorizados.
+            </p>
+            <button id="download-all-btn" type="button" class="ap-btn ap-btn--primary ap-btn--lg">
+              Descargar todo ↗
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      function toAsciiPdfSafe(text) {
+        return String(text || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/([()\\])/g, '\\$1');
+      }
+
+      function createValidPdfBlob(lines) {
+        const textOps = ['BT', '/F1 16 Tf', '48 776 Td'];
+        lines.forEach(function (line, index) {
+          if (index === 1) {
+            textOps.push('/F1 11 Tf');
+          }
+          if (index > 0) {
+            textOps.push('0 -22 Td');
+          }
+          textOps.push('(' + toAsciiPdfSafe(line) + ') Tj');
+        });
+        textOps.push('ET');
+
+        const streamContent = textOps.join('\n');
+        const objects = [
+          '1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n',
+          '2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n',
+          '3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n',
+          '4 0 obj\n<< /Length ' + streamContent.length + ' >>\nstream\n' + streamContent + '\nendstream\nendobj\n',
+          '5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n'
+        ];
+
+        let pdf = '%PDF-1.4\n';
+        const offsets = [0];
+        objects.forEach(function (obj) {
+          offsets.push(pdf.length);
+          pdf += obj;
+        });
+
+        const xrefStart = pdf.length;
+        pdf += 'xref\n0 ' + (objects.length + 1) + '\n';
+        pdf += '0000000000 65535 f \n';
+        for (let i = 1; i < offsets.length; i++) {
+          pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+        }
+        pdf += 'trailer\n<< /Size ' + (objects.length + 1) + ' /Root 1 0 R >>\n';
+        pdf += 'startxref\n' + xrefStart + '\n%%EOF';
+
+        return new Blob([pdf], { type: 'application/pdf' });
+      }
+
+      function triggerBlobDownload(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(function () {
+          URL.revokeObjectURL(url);
+        }, 1200);
+      }
+
+      const docItems = Array.from(document.querySelectorAll('.ap-doc-item'));
+
+      function downloadSingleItem(item) {
+        const title = item.dataset.title || 'Documento legal APCars.';
+        const filename = item.dataset.filename || 'Documento_APCars.pdf';
+        const date = item.dataset.date || '7 dic 2026';
+        const ref = item.dataset.ref || 'APC-2026-084';
+
+        const blob = createValidPdfBlob([
+          'APCars Consultoria Automotriz - Barcelona',
+          '------------------------------------------------------------',
+          'Documento: ' + title,
+          'Referencia oficial: ' + ref,
+          'Fecha de validacion: ' + date,
+          'Expediente cliente: EXP. APC-2026-084',
+          'Vehiculo: Mercedes-Benz C 200 AMG Line (2021 - Gris grafito)',
+          'Ruta de importacion: Munich (Alemania) -> Barcelona (Espana)',
+          'Entrega estimada en concesionario: 12 de diciembre de 2026',
+          '------------------------------------------------------------',
+          'Certificado verificado y custodiado en el Area Privada APCars.'
+        ]);
+
+        triggerBlobDownload(blob, filename);
+
+        item.classList.add('is-downloaded');
+        const btn = item.querySelector('.ap-doc-download-btn');
+        if (btn) {
+          btn.textContent = '✓ Descargado';
+        }
+      }
+
+      docItems.forEach(function (item) {
+        item.addEventListener('click', function (event) {
+          event.preventDefault();
+          downloadSingleItem(item);
+        });
+      });
+
+      function downloadCompletePackage() {
+        const lines = [
+          'APCars - Paquete Documental Completo de Importacion',
+          '------------------------------------------------------------',
+          'Expediente: EXP. APC-2026-084 | Entrega prevista: 12 dic 2026',
+          'Vehiculo: Mercedes-Benz C 200 AMG Line (2021 - Gris grafito)',
+          'Estado actual (10 dic 2026): En transito asegurado hacia Barcelona',
+          '------------------------------------------------------------',
+          'Indice de los 6 documentos legales incluidos y verificados:'
+        ];
+
+        docItems.forEach(function (item, idx) {
+          lines.push(
+            (idx + 1) + '. ' + (item.dataset.title || '') +
+            ' [' + (item.dataset.date || '') + ' | Ref: ' + (item.dataset.ref || '') + ']'
+          );
+        });
+
+        lines.push('------------------------------------------------------------');
+        lines.push('Emitido electronicamente por APCars Barcelona (hola@apcars.es).');
+
+        const packageFilename = 'Expediente_Completo_APCars_APC-2026-084.pdf';
+        const blob = createValidPdfBlob(lines);
+        triggerBlobDownload(blob, packageFilename);
+
+        setTimeout(function () {
+          window.location.href = 'confirmacion-2.html?doc=' + encodeURIComponent(packageFilename);
+        }, 400);
+      }
+
+      const allBtn = document.getElementById('download-all-btn');
+      const allTopBtn = document.getElementById('download-all-top-btn');
+      if (allBtn) allBtn.addEventListener('click', downloadCompletePackage);
+      if (allTopBtn) allTopBtn.addEventListener('click', downloadCompletePackage);
+    })();
+  </script>
+</body>
+</html>

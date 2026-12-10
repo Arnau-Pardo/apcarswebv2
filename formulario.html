@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solicitar Información · APCars</title>
+  <meta name="description" content="Contacta con un asesor de APCars para reservar un vehículo en stock o validar tu presupuesto de importación llave en mano.">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .ap-brand-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 1px;
+      background-color: var(--accent);
+      margin-left: 1px;
+    }
+
+    .ap-form-card {
+      width: 100%;
+      max-width: 704px;
+      margin-inline: auto;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.35rem, 4vw, 2.25rem);
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .ap-card-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+    }
+
+    .ap-back-link {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--badge-text);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .ap-back-link:hover {
+      color: var(--text-primary);
+    }
+
+    .ap-divider {
+      width: 100%;
+      height: 1px;
+      background-color: var(--border-color);
+      border: 0;
+      margin: 0;
+    }
+
+    .ap-context-box {
+      display: none;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--badge-bg);
+      border: 1px solid rgba(148, 181, 255, 0.24);
+      color: var(--badge-text);
+      font-size: 0.875rem;
+      line-height: 1.45;
+    }
+
+    .ap-context-box.is-visible {
+      display: block;
+    }
+  </style>
+</head>
+<body class="ap-section--deep">
+  <main class="ap-centered-page">
+    <div class="ap-container">
+      <section class="ap-form-card" aria-labelledby="contact-heading">
+        <div class="ap-card-topbar">
+          <a href="index.html" class="ap-brand" aria-label="APCars Inicio">
+            <span><strong>AP</strong><span style="font-weight: 400;">Cars</span><span class="ap-brand-dot"></span></span>
+          </a>
+          <a href="index.html" class="ap-back-link">← Volver al inicio</a>
+        </div>
+
+        <div>
+          <span class="ap-badge" style="margin-bottom: 0.75rem;">Atención personalizada</span>
+          <h1 id="contact-heading" class="ap-h3" style="font-size: clamp(1.25rem, 2.4vw, 1.5rem); margin-bottom: 0.35rem;">
+            Déjanos tus datos y cerramos los detalles
+          </h1>
+          <p class="ap-text-secondary" style="margin: 0; font-size: 0.92rem;">
+            Un asesor de nuestro equipo en Barcelona revisará tu consulta y contactará contigo sin compromiso.
+          </p>
+        </div>
+
+        <div id="f-context" class="ap-context-box" aria-live="polite"></div>
+
+        <hr class="ap-divider">
+
+        <form id="contact-form" class="ap-form" novalidate>
+          <input id="f-model" name="model" type="hidden" value="">
+
+          <div class="ap-field">
+            <label for="f-nom" class="ap-label">Nombre y apellidos *</label>
+            <input
+              id="f-nom"
+              name="nom"
+              type="text"
+              class="ap-input"
+              required
+              autocomplete="name"
+              placeholder="Ej: Carlos Mendoza"
+            >
+          </div>
+
+          <div class="ap-form-row">
+            <div class="ap-field">
+              <label for="f-email" class="ap-label">Correo electrónico *</label>
+              <input
+                id="f-email"
+                name="email"
+                type="email"
+                class="ap-input"
+                required
+                autocomplete="email"
+                placeholder="Ej: cliente@ejemplo.com"
+              >
+            </div>
+
+            <div class="ap-field">
+              <label for="f-tel" class="ap-label">Teléfono <span class="ap-label-optional">(opcional)</span></label>
+              <input
+                id="f-tel"
+                name="telefon"
+                type="tel"
+                class="ap-input"
+                autocomplete="tel"
+                placeholder="Ej: 600 123 456"
+              >
+            </div>
+          </div>
+
+          <hr class="ap-divider">
+
+          <div class="ap-field">
+            <label for="f-msg" class="ap-label">Mensaje <span class="ap-label-optional">(opcional)</span></label>
+            <textarea
+              id="f-msg"
+              name="missatge"
+              class="ap-textarea"
+              placeholder="Hola, me interesa recibir más información sobre el proceso de compra..."
+            ></textarea>
+          </div>
+
+          <div id="f-error" class="ap-alert ap-alert--error" role="alert" aria-live="polite"></div>
+
+          <button id="f-submit" type="submit" class="ap-btn ap-btn--primary ap-btn--lg ap-btn--full">
+            Enviar solicitud ↗
+          </button>
+        </form>
+
+        <p class="ap-field-hint">
+          Tu solicitud será tramitada en las siguientes 24-48 h laborables. Muchas gracias por tu interés.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const vehiculo = (params.get('vehiculo') || '').trim();
+      const interes = (params.get('interes') || '').trim();
+
+      const msgInput = document.getElementById('f-msg');
+      const modelInput = document.getElementById('f-model');
+      const contextBox = document.getElementById('f-context');
+
+      if (vehiculo) {
+        if (modelInput) modelInput.value = vehiculo;
+        if (msgInput && !msgInput.value) {
+          msgInput.value = 'Hola, me interesa el vehículo en stock: ' + vehiculo + '. Me gustaría conocer los siguientes pasos para reservarlo.';
+        }
+        if (contextBox) {
+          contextBox.textContent = 'Vehículo seleccionado: ' + vehiculo;
+          contextBox.classList.add('is-visible');
+        }
+      } else if (interes) {
+        if (modelInput) modelInput.value = interes;
+        if (msgInput && !msgInput.value) {
+          msgInput.value = 'Hola, me gustaría recibir más información sobre: ' + interes + '.';
+        }
+        if (contextBox) {
+          contextBox.textContent = 'Consulta seleccionada: ' + interes;
+          contextBox.classList.add('is-visible');
+        }
+      }
+
+      const form = document.getElementById('contact-form');
+      const errBox = document.getElementById('f-error');
+      const submitBtn = document.getElementById('f-submit');
+      const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      function showError(msg) {
+        if (!errBox) return;
+        errBox.textContent = msg;
+        errBox.classList.add('is-visible');
+        errBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function clearError() {
+        if (!errBox) return;
+        errBox.textContent = '';
+        errBox.classList.remove('is-visible');
+      }
+
+      if (!form) return;
+
+      form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        clearError();
+
+        const formData = new FormData(form);
+        const payload = {
+          nom: String(formData.get('nom') || '').trim(),
+          email: String(formData.get('email') || '').trim(),
+          telefon: String(formData.get('telefon') || '').trim(),
+          model: String(formData.get('model') || '').trim(),
+          missatge: String(formData.get('missatge') || '').trim()
+        };
+
+        if (!payload.nom || payload.nom.length < 2) {
+          showError('Por favor, indica tu nombre y apellidos (mínimo 2 caracteres).');
+          document.getElementById('f-nom')?.focus();
+          return;
+        }
+
+        if (!payload.email || !EMAIL_REGEX.test(payload.email)) {
+          showError('Por favor, introduce una dirección de correo electrónico válida.');
+          document.getElementById('f-email')?.focus();
+          return;
+        }
+
+        if (!payload.missatge && !payload.model) {
+          payload.missatge = 'Solicitud general de información desde el formulario de contacto.';
+        }
+
+        const originalLabel = submitBtn ? submitBtn.textContent : '';
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Enviando solicitud...';
+        }
+
+        try {
+          const response = await fetch('/api/contactar', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          if (window.location.protocol === 'file:' && response.status === 404) {
+            window.location.href = 'confirmacion.html';
+            return;
+          }
+
+          const data = await response.json().catch(function () { return null; });
+          const isSuccess = Boolean(data && (data.exit === true || data.ok === true));
+
+          if (response.ok && isSuccess) {
+            window.location.href = 'confirmacion.html';
+            return;
+          }
+
+          const serverMsg = (data && data.error)
+            ? data.error
+            : 'No se pudo enviar tu solicitud (error HTTP ' + response.status + '). Revisa los datos e inténtalo de nuevo.';
+          showError(serverMsg);
+        } catch (_) {
+          if (window.location.protocol === 'file:') {
+            window.location.href = 'confirmacion.html';
+            return;
+          }
+          showError('Error de conexión con el servidor. Comprueba tu conexión a internet e inténtalo de nuevo.');
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalLabel;
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

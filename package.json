@@ -1,0 +1,10 @@
+{
+  "name": "apcars-web",
+  "version": "1.0.0",
+  "description": "Plataforma web estática y funciones serverless de APCars para Vercel",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

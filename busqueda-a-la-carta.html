@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Búsqueda a la Carta · APCars</title>
+  <meta name="description" content="Solicita tu búsqueda a la carta de vehículos en Alemania con revisión in situ y entrega llave en mano en Barcelona.">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .ap-brand-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 1px;
+      background-color: var(--accent);
+      margin-left: 1px;
+    }
+
+    .ap-form-card {
+      width: 100%;
+      max-width: 704px;
+      margin-inline: auto;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.35rem, 4vw, 2.25rem);
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .ap-card-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+    }
+
+    .ap-back-link {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--badge-text);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .ap-back-link:hover {
+      color: var(--text-primary);
+    }
+
+    .ap-divider {
+      width: 100%;
+      height: 1px;
+      background-color: var(--border-color);
+      border: 0;
+      margin: 0;
+    }
+
+    .ap-input-suffix-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .ap-input-suffix-wrap .ap-input {
+      padding-right: 2.35rem;
+    }
+
+    .ap-input-suffix {
+      position: absolute;
+      right: 0.85rem;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      pointer-events: none;
+    }
+
+    .ap-chip-icon {
+      font-size: 0.75rem;
+      opacity: 0.45;
+      transition: opacity var(--transition);
+    }
+
+    .ap-chip.is-active .ap-chip-icon {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="ap-section--deep">
+  <main class="ap-centered-page">
+    <div class="ap-container">
+      <section class="ap-form-card" aria-labelledby="sourcing-heading">
+        <div class="ap-card-topbar">
+          <a href="index.html" class="ap-brand" aria-label="APCars Inicio">
+            <span><strong>AP</strong><span style="font-weight: 400;">Cars</span><span class="ap-brand-dot"></span></span>
+          </a>
+          <a href="index.html#busqueda-carta" class="ap-back-link">← Volver al inicio</a>
+        </div>
+
+        <div>
+          <span class="ap-badge" style="margin-bottom: 0.75rem;">Búsqueda a la carta</span>
+          <h1 id="sourcing-heading" class="ap-h3" style="font-size: clamp(1.25rem, 2.4vw, 1.5rem); margin-bottom: 0.35rem;">
+            Déjanos tus datos y te enviamos todos los detalles
+          </h1>
+          <p class="ap-text-secondary" style="margin: 0; font-size: 0.92rem;">
+            Filtramos el mercado alemán según tus criterios y te presentamos una selección verificada con precio llave en mano.
+          </p>
+        </div>
+
+        <hr class="ap-divider">
+
+        <form id="sourcing-form" class="ap-form" novalidate>
+          <div class="ap-field">
+            <label for="b-nom" class="ap-label">Nombre y apellidos *</label>
+            <input
+              id="b-nom"
+              name="nom"
+              type="text"
+              class="ap-input"
+              required
+              autocomplete="name"
+              placeholder="Ej: Carlos Mendoza"
+            >
+          </div>
+
+          <div class="ap-form-row">
+            <div class="ap-field">
+              <label for="b-email" class="ap-label">Correo electrónico *</label>
+              <input
+                id="b-email"
+                name="email"
+                type="email"
+                class="ap-input"
+                required
+                autocomplete="email"
+                placeholder="Ej: cliente@ejemplo.com"
+              >
+            </div>
+
+            <div class="ap-field">
+              <label for="b-tel" class="ap-label">Teléfono <span class="ap-label-optional">(opcional)</span></label>
+              <input
+                id="b-tel"
+                name="telefon"
+                type="tel"
+                class="ap-input"
+                autocomplete="tel"
+                placeholder="Ej: 600 123 456"
+              >
+            </div>
+          </div>
+
+          <hr class="ap-divider">
+
+          <div class="ap-form-row">
+            <div class="ap-field">
+              <label for="b-model" class="ap-label">¿Qué modelo buscas?</label>
+              <input
+                id="b-model"
+                name="model"
+                type="text"
+                class="ap-input"
+                placeholder="Ej: Audi A3 Sportback"
+              >
+            </div>
+
+            <div class="ap-field">
+              <label for="b-budget" class="ap-label">Presupuesto máximo (€)</label>
+              <div class="ap-input-suffix-wrap">
+                <input
+                  id="b-budget"
+                  name="pressupost"
+                  type="text"
+                  inputmode="numeric"
+                  class="ap-input"
+                  placeholder="Ej: 30.000"
+                >
+                <span class="ap-input-suffix">€</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ap-field">
+            <span class="ap-label" id="b-chips-label">Tus imprescindibles</span>
+            <input id="b-imp" name="imprescindibles" type="hidden" value="">
+            <div class="ap-chips" role="group" aria-labelledby="b-chips-label">
+              <button type="button" class="ap-chip" data-chip="Automático" aria-pressed="false">
+                <span>Automático</span>
+                <span class="ap-chip-icon" aria-hidden="true">✓</span>
+              </button>
+              <button type="button" class="ap-chip" data-chip="Desde 2020" aria-pressed="false">
+                <span>Desde 2020</span>
+                <span class="ap-chip-icon" aria-hidden="true">✓</span>
+              </button>
+              <button type="button" class="ap-chip" data-chip="Menos de 60.000 km" aria-pressed="false">
+                <span>Menos de 60.000 km</span>
+                <span class="ap-chip-icon" aria-hidden="true">✓</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="ap-field">
+            <label for="b-msg" class="ap-label">Mensaje <span class="ap-label-optional">(opcional)</span></label>
+            <textarea
+              id="b-msg"
+              name="missatge"
+              class="ap-textarea"
+              placeholder="Hola, busco una unidad con historial oficial, acabado deportivo y entrega en Barcelona..."
+            ></textarea>
+          </div>
+
+          <div id="b-error" class="ap-alert ap-alert--error" role="alert" aria-live="polite"></div>
+
+          <button id="b-submit" type="submit" class="ap-btn ap-btn--primary ap-btn--lg ap-btn--full">
+            Encontrad mi coche ↗
+          </button>
+        </form>
+
+        <p class="ap-field-hint">
+          Tu solicitud será tramitada en las siguientes 24-48 h laborables. Muchas gracias por tu interés.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const modelParam = params.get('modelo') ?? params.get('model');
+      const budgetParam = params.get('presupuesto') ?? params.get('pressupost');
+      const chipsParam = params.get('imprescindibles') ?? params.get('imp') ?? params.get('chips');
+
+      const modelInput = document.getElementById('b-model');
+      const budgetInput = document.getElementById('b-budget');
+      const impInput = document.getElementById('b-imp');
+      const chipButtons = Array.from(document.querySelectorAll('.ap-chip'));
+
+      if (modelParam && modelParam.trim() && modelInput) {
+        modelInput.value = modelParam.trim();
+      }
+      if (budgetParam && budgetParam.trim() && budgetInput) {
+        budgetInput.value = budgetParam.trim();
+      }
+
+      function syncImprescindibles() {
+        const selected = chipButtons
+          .filter(function (btn) { return btn.classList.contains('is-active'); })
+          .map(function (btn) { return btn.dataset.chip; });
+        if (impInput) {
+          impInput.value = selected.join(', ');
+        }
+      }
+
+      if (chipsParam !== null) {
+        const activeNormalized = new Set(
+          chipsParam
+            .split(',')
+            .map(function (item) { return item.trim().toLowerCase(); })
+            .filter(Boolean)
+        );
+        chipButtons.forEach(function (btn) {
+          const isMatch = activeNormalized.has((btn.dataset.chip || '').toLowerCase());
+          btn.classList.toggle('is-active', isMatch);
+          btn.setAttribute('aria-pressed', String(isMatch));
+        });
+      }
+
+      syncImprescindibles();
+
+      chipButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const nextState = !btn.classList.contains('is-active');
+          btn.classList.toggle('is-active', nextState);
+          btn.setAttribute('aria-pressed', String(nextState));
+          syncImprescindibles();
+        });
+      });
+
+      const form = document.getElementById('sourcing-form');
+      const errBox = document.getElementById('b-error');
+      const submitBtn = document.getElementById('b-submit');
+      const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      function showError(msg) {
+        if (!errBox) return;
+        errBox.textContent = msg;
+        errBox.classList.add('is-visible');
+        errBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function clearError() {
+        if (!errBox) return;
+        errBox.textContent = '';
+        errBox.classList.remove('is-visible');
+      }
+
+      if (!form) return;
+
+      form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        clearError();
+        syncImprescindibles();
+
+        const formData = new FormData(form);
+        const payload = {
+          nom: String(formData.get('nom') || '').trim(),
+          email: String(formData.get('email') || '').trim(),
+          telefon: String(formData.get('telefon') || '').trim(),
+          model: String(formData.get('model') || '').trim(),
+          pressupost: String(formData.get('pressupost') || '').trim(),
+          imprescindibles: String(formData.get('imprescindibles') || '').trim(),
+          missatge: String(formData.get('missatge') || '').trim()
+        };
+
+        if (!payload.nom || payload.nom.length < 2) {
+          showError('Por favor, indica tu nombre y apellidos (mínimo 2 caracteres).');
+          document.getElementById('b-nom')?.focus();
+          return;
+        }
+
+        if (!payload.email || !EMAIL_REGEX.test(payload.email)) {
+          showError('Por favor, introduce una dirección de correo electrónico válida.');
+          document.getElementById('b-email')?.focus();
+          return;
+        }
+
+        if (!payload.missatge && !payload.model && !payload.pressupost && !payload.imprescindibles) {
+          payload.missatge = 'Solicitud de asesoramiento para búsqueda a la carta.';
+        }
+
+        const originalLabel = submitBtn ? submitBtn.textContent : '';
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Enviando solicitud...';
+        }
+
+        try {
+          const response = await fetch('/api/contactar', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          if (window.location.protocol === 'file:' && response.status === 404) {
+            window.location.href = 'confirmacion.html';
+            return;
+          }
+
+          const data = await response.json().catch(function () { return null; });
+          const isSuccess = Boolean(data && (data.exit === true || data.ok === true));
+
+          if (response.ok && isSuccess) {
+            window.location.href = 'confirmacion.html';
+            return;
+          }
+
+          const serverMsg = (data && data.error)
+            ? data.error
+            : 'No se pudo procesar tu solicitud (error HTTP ' + response.status + '). Revisa los datos e inténtalo de nuevo.';
+          showError(serverMsg);
+        } catch (_) {
+          if (window.location.protocol === 'file:') {
+            window.location.href = 'confirmacion.html';
+            return;
+          }
+          showError('Error de conexión con el servidor. Comprueba tu conexión a internet e inténtalo de nuevo.');
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalLabel;
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

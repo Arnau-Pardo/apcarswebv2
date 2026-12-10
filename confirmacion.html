@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solicitud Enviada · APCars</title>
+  <meta name="description" content="Confirmación de solicitud recibida en APCars.">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .ap-brand-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 1px;
+      background-color: var(--accent);
+      margin-left: 1px;
+    }
+
+    .ap-confirm-card {
+      width: 100%;
+      max-width: 460px;
+      margin-inline: auto;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.75rem, 5vw, 2.5rem);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1.5rem;
+    }
+
+    .ap-confirm-pill {
+      width: 100%;
+      min-height: 76px;
+      padding: 1rem 1.5rem;
+      border-radius: var(--radius-pill);
+      background-color: #172844;
+      border: 1px solid #355894;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      text-align: center;
+    }
+
+    .ap-confirm-pill-icon {
+      flex: 0 0 28px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: rgba(134, 239, 172, 0.16);
+      border: 1px solid rgba(134, 239, 172, 0.45);
+      color: #86efac;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .ap-confirm-pill-text {
+      font-size: clamp(1.15rem, 2.5vw, 1.35rem);
+      font-weight: 600;
+      color: #f5f7fa;
+      line-height: 1.25;
+    }
+  </style>
+</head>
+<body class="ap-section--deep">
+  <main class="ap-centered-page">
+    <div class="ap-container">
+      <section class="ap-confirm-card" aria-labelledby="confirm-title">
+        <a href="index.html" class="ap-brand" aria-label="APCars Inicio">
+          <span><strong>AP</strong><span style="font-weight: 400;">Cars</span><span class="ap-brand-dot"></span></span>
+        </a>
+
+        <div class="ap-confirm-pill" role="status" aria-live="polite">
+          <span class="ap-confirm-pill-icon" aria-hidden="true">✓</span>
+          <h1 id="confirm-title" class="ap-confirm-pill-text" style="margin: 0;">Enviada con éxito</h1>
+        </div>
+
+        <p class="ap-text-secondary" style="margin: 0; font-size: 0.95rem; line-height: 1.65;">
+          Hemos recibido tus datos correctamente. Tu asesor de APCars en Barcelona revisará tu solicitud en las próximas 24-48 h laborables. Muchas gracias por tu interés.
+        </p>
+
+        <a href="index.html" class="ap-btn ap-btn--primary ap-btn--lg ap-btn--full">
+          ← Volver al inicio
+        </a>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

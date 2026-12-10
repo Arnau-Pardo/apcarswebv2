@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APCars · Importación premium de Alemania a Barcelona</title>
+  <meta name="description" content="Consultoría automotriz e importación premium de vehículos de Alemania a Barcelona con revisión in situ, precio llave en mano y seguimiento GPS.">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Estilos específicos de portada (Hero, Mapa GPS, Línea temporal y Desplegables) */
+    .ap-brand-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 1px;
+      background-color: var(--accent);
+      margin-left: 1px;
+    }
+
+    .ap-hero {
+      position: relative;
+      min-height: clamp(560px, 78vh, 780px);
+      display: flex;
+      align-items: center;
+      background-color: var(--bg-deep);
+      border-bottom: 1px solid var(--border-color);
+      isolation: isolate;
+    }
+
+    .ap-hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+    }
+
+    .ap-hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .ap-hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(90deg, rgba(11, 13, 16, 0.96) 0%, rgba(11, 13, 16, 0.78) 46%, rgba(11, 13, 16, 0.25) 100%),
+        linear-gradient(180deg, rgba(11, 13, 16, 0.35) 0%, rgba(11, 13, 16, 0) 65%, rgba(11, 13, 16, 0.9) 100%);
+    }
+
+    .ap-hero-inner {
+      width: 100%;
+      padding-block: clamp(3.5rem, 8vw, 6rem) clamp(2.5rem, 5vw, 3.5rem);
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    .ap-hero-copy {
+      max-width: 680px;
+    }
+
+    .ap-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--badge-text);
+      margin-bottom: 1rem;
+    }
+
+    .ap-kicker-line {
+      width: 26px;
+      height: 2px;
+      background-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .ap-hero-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .ap-trust-bar {
+      background-color: var(--bg-deep);
+      border-bottom: 1px solid var(--border-color);
+      padding-block: 1.35rem;
+    }
+
+    .ap-trust-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+      gap: 1.25rem 2rem;
+    }
+
+    .ap-trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .ap-trust-icon {
+      flex: 0 0 40px;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background-color: var(--badge-bg);
+      border: 1px solid rgba(148, 181, 255, 0.2);
+      color: var(--badge-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ap-stock-foot {
+      margin-top: 2rem;
+      padding: 1.25rem 1.5rem;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    /* Calculadora */
+    .ap-calc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .ap-input-group {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .ap-input-group .ap-input {
+      padding-right: 2.75rem;
+    }
+
+    .ap-input-Addon,
+    .ap-icon-action {
+      position: absolute;
+      right: 0.55rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+    }
+
+    .ap-icon-action {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+      transition: color var(--transition), border-color var(--transition);
+    }
+
+    .ap-icon-action:hover {
+      color: var(--text-primary);
+      border-color: var(--accent);
+    }
+
+    .ap-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      z-index: 40;
+      display: none;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.35rem;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    .ap-dropdown-menu.is-open {
+      display: block;
+    }
+
+    .ap-model-opt {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.6rem 0.75rem;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 0.875rem;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .ap-model-opt:hover {
+      background-color: var(--bg-elevated);
+    }
+
+    .ap-breakdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin: 1.25rem 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .ap-breakdown-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .ap-breakdown-total {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding: 1.15rem 1.25rem;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-elevated);
+      border: 1px solid rgba(40, 100, 255, 0.4);
+      margin-bottom: 1.25rem;
+    }
+
+    .ap-total-amount {
+      font-family: var(--font-mono);
+      font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Búsqueda a la carta */
+    .ap-sourcing-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .ap-sourcing-aside {
+      position: relative;
+      min-height: 320px;
+      padding: clamp(1.5rem, 3.5vw, 2.5rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      isolation: isolate;
+    }
+
+    .ap-sourcing-aside img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+
+    .ap-sourcing-aside::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(180deg, rgba(11, 13, 16, 0.25) 0%, rgba(11, 13, 16, 0.92) 100%);
+    }
+
+    .ap-sourcing-body {
+      padding: clamp(1.5rem, 3.5vw, 2.5rem);
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    /* Área Privada y Rastreo GPS */
+    .ap-priv-shell {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.15rem, 3vw, 1.75rem);
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .ap-priv-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.1rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .ap-priv-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .ap-priv-tab {
+      padding: 0.48rem 0.9rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+    }
+
+    .ap-priv-tab.is-active {
+      background-color: var(--bg-elevated);
+      border-color: var(--border-color);
+      color: var(--text-primary);
+    }
+
+    .ap-priv-tab:hover {
+      color: var(--text-primary);
+    }
+
+    .ap-profile-wrap {
+      position: relative;
+    }
+
+    .ap-profile-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.45rem 0.75rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .ap-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: var(--badge-bg);
+      border: 1px solid rgba(148, 181, 255, 0.3);
+      color: var(--badge-text);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ap-profile-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      width: 245px;
+      z-index: 50;
+      display: none;
+      background-color: var(--bg-deep);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.5rem;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    .ap-profile-menu.is-open {
+      display: block;
+    }
+
+    .ap-profile-menu a {
+      display: block;
+      padding: 0.55rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .ap-profile-menu a:hover {
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .ap-priv-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+    }
+
+    .ap-live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #4ade80;
+      box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.18);
+      display: inline-block;
+    }
+
+    .ap-gps-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: 1.25rem;
+      align-items: stretch;
+    }
+
+    .ap-gps-map {
+      position: relative;
+      min-height: 430px;
+      border-radius: var(--radius-md);
+      background-color: #131a23;
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+      transition: background-color 0.25s ease;
+    }
+
+    .ap-gps-map.is-satellite {
+      background:
+        radial-gradient(circle at 55% 45%, rgba(30, 64, 110, 0.35), rgba(9, 14, 20, 0.96)),
+        #0b1118;
+    }
+
+    .ap-gps-map.is-satellite .ap-map-land {
+      fill: #1b2a22;
+      stroke: #2f483b;
+    }
+
+    .ap-gps-canvas {
+      width: 100%;
+      height: 100%;
+      min-height: 430px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center center;
+      transition: transform 0.22s ease;
+    }
+
+    .ap-gps-svg {
+      width: 100%;
+      height: 100%;
+      max-height: 460px;
+    }
+
+    .ap-map-land {
+      fill: #1e2835;
+      stroke: #2e3b4e;
+      stroke-width: 1.2;
+      transition: fill 0.25s ease, stroke 0.25s ease;
+    }
+
+    .ap-gps-toolbar-top {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.85rem;
+      display: inline-flex;
+      background-color: rgba(11, 13, 16, 0.88);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.2rem;
+      gap: 0.2rem;
+      z-index: 5;
+    }
+
+    .ap-map-mode-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.38rem 0.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .ap-map-mode-btn.is-active {
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .ap-gps-controls {
+      position: absolute;
+      right: 0.85rem;
+      bottom: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      z-index: 5;
+    }
+
+    .ap-map-ctrl-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background-color: rgba(11, 13, 16, 0.9);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .ap-map-ctrl-btn:hover {
+      border-color: var(--accent);
+      background-color: var(--bg-elevated);
+    }
+
+    .ap-gps-legend {
+      position: absolute;
+      left: 0.85rem;
+      bottom: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.45rem 0.75rem;
+      border-radius: var(--radius-sm);
+      background-color: rgba(11, 13, 16, 0.88);
+      border: 1px solid var(--border-color);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      z-index: 5;
+    }
+
+    .ap-timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+      gap: 0.9rem;
+    }
+
+    .ap-timeline-step {
+      padding: 1rem 1.1rem;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+    }
+
+    .ap-timeline-step.is-done {
+      border-color: rgba(134, 239, 172, 0.35);
+    }
+
+    .ap-timeline-step.is-current {
+      border-color: var(--accent);
+      background-color: rgba(40, 100, 255, 0.09);
+    }
+
+    .ap-advisor-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.1rem 1.25rem;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-deep);
+      border: 1px solid var(--border-color);
+    }
+
+    @media (max-width: 960px) {
+      .ap-calc-grid,
+      .ap-sourcing-shell,
+      .ap-gps-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABECERA -->
+  <header class="ap-header">
+    <div class="ap-container ap-navbar">
+      <a href="index.html" class="ap-brand" aria-label="APCars Inicio">
+        <span><strong>AP</strong><span style="font-weight: 400;">Cars</span><span class="ap-brand-dot"></span></span>
+      </a>
+
+      <button type="button" class="ap-nav-toggle" id="ap-nav-toggle" aria-expanded="false" aria-controls="ap-nav-menu" aria-label="Abrir menú de navegación">
+        ☰
+      </button>
+
+      <nav class="ap-nav-menu" id="ap-nav-menu" aria-label="Navegación principal">
+        <ul class="ap-nav-links">
+          <li><a href="#stock" class="ap-nav-link">Vehículos en stock</a></li>
+          <li><a href="#revision-in-situ" class="ap-nav-link">Revisión in situ</a></li>
+          <li><a href="#calculadora" class="ap-nav-link">Calculadora</a></li>
+          <li><a href="#busqueda-carta" class="ap-nav-link">Búsqueda a la carta</a></li>
+        </ul>
+        <div class="ap-nav-actions">
+          <a href="#area-privada" class="ap-btn ap-btn--secondary ap-btn--sm">Área privada ↗</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="ap-hero">
+      <div class="ap-hero-bg">
+        <img src="assets/images/3316f0415e0f65b4bbacf294e69b277e904431a0.jpg" alt="Mercedes-Benz Clase C AMG Line en portada editorial de APCars">
+      </div>
+      <div class="ap-hero-overlay"></div>
+
+      <div class="ap-container ap-hero-inner">
+        <div class="ap-hero-copy">
+          <div class="ap-kicker">
+            <span class="ap-kicker-line"></span>
+            <span>ORIGEN ALEMÁN. DESTINO BARCELONA.</span>
+          </div>
+          <h1 class="ap-h1">Importación premium de Alemania a Barcelona</h1>
+          <p class="ap-lead">
+            Tu próximo coche, sin fronteras ni incertidumbre. Seleccionamos, verificamos e importamos con un precio transparente y el control en tus manos.
+          </p>
+          <div class="ap-btn-group">
+            <a href="inicio-de-sesion.html" class="ap-btn ap-btn--primary ap-btn--lg">Acceso Clientes ↗</a>
+            <a href="#stock" class="ap-btn ap-btn--secondary ap-btn--lg">Ver Servicios ↓</a>
+          </div>
+        </div>
+
+        <div class="ap-hero-foot">
+          <span class="ap-mono">CONSULTORÍA AUTOMOTRIZ · SERVICIO INTEGRAL</span>
+          <span>Mercedes-Benz · Clase C AMG Line</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- BARRA DE CONFIANZA -->
+    <section class="ap-trust-bar" aria-label="Garantías APCars">
+      <div class="ap-container ap-trust-grid">
+        <div class="ap-trust-item">
+          <span class="ap-trust-icon" aria-hidden="true">✓</span>
+          <div>
+            <strong>Compra con criterio</strong>
+            <div class="ap-text-secondary" style="font-size: 0.82rem;">Peritaje independiente en origen</div>
+          </div>
+        </div>
+        <div class="ap-trust-item">
+          <span class="ap-trust-icon" aria-hidden="true">€</span>
+          <div>
+            <strong>Sin costes inesperados</strong>
+            <div class="ap-text-secondary" style="font-size: 0.82rem;">Presupuesto llave en mano</div>
+          </div>
+        </div>
+        <div class="ap-trust-item">
+          <span class="ap-trust-icon" aria-hidden="true">◎</span>
+          <div>
+            <strong>Cada kilómetro, visible</strong>
+            <div class="ap-text-secondary" style="font-size: 0.82rem;">Seguimiento GPS hasta Barcelona</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 · VEHÍCULOS EN STOCK -->
+    <section id="stock" class="ap-section">
+      <div class="ap-container">
+        <div class="ap-section-header ap-section-header--between">
+          <div>
+            <div class="ap-kicker">
+              <span class="ap-mono">01</span>
+              <span class="ap-kicker-line"></span>
+              <span>SELECCIÓN APCARS</span>
+            </div>
+            <h2 class="ap-h2">Vehículos en stock</h2>
+            <p class="ap-text-secondary" style="margin: 0;">Ya están aquí. Solo falta que elijas el tuyo.</p>
+          </div>
+          <span class="ap-badge">3 vehículos disponibles</span>
+        </div>
+
+        <div class="ap-catalog-grid">
+          <!-- Vehículo 1: Volkswagen Golf 7 -->
+          <article class="ap-car-card">
+            <div class="ap-car-media">
+              <img src="assets/images/b157fa3bc3410449bd63a774fe3a7dc60dba919a.jpg" alt="Volkswagen Golf 7 1.5 TSI EVO Sport DSG en stock en Barcelona">
+              <span class="ap-badge ap-car-badge-pos">EN BARCELONA</span>
+            </div>
+            <div class="ap-car-body">
+              <div>
+                <h3 class="ap-car-title">Volkswagen Golf 7</h3>
+                <div class="ap-text-secondary" style="font-size: 0.88rem;">1.5 TSI EVO · Sport DSG</div>
+              </div>
+              <ul class="ap-car-specs">
+                <li class="ap-car-spec-tag">2019</li>
+                <li class="ap-car-spec-tag">62.400 km</li>
+                <li class="ap-car-spec-tag">Gasolina</li>
+              </ul>
+              <div class="ap-car-footer">
+                <div>
+                  <div class="ap-car-price">19.900 €</div>
+                  <div class="ap-text-muted" style="font-size: 0.76rem;">Precio cerrado · llave en mano</div>
+                </div>
+                <a href="formulario.html?vehiculo=Volkswagen%20Golf%207%20(19.900%20%E2%82%AC)" class="ap-btn ap-btn--primary ap-btn--sm">Comprar</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Vehículo 2: MINI Cooper -->
+          <article class="ap-car-card">
+            <div class="ap-car-media">
+              <img src="assets/images/bb0eebe01b19c2b7674396c3949e4653c12fc3b5.jpg" alt="MINI Cooper 1.5 Steptronic en stock en Barcelona">
+              <span class="ap-badge ap-car-badge-pos">EN BARCELONA</span>
+            </div>
+            <div class="ap-car-body">
+              <div>
+                <h3 class="ap-car-title">MINI Cooper</h3>
+                <div class="ap-text-secondary" style="font-size: 0.88rem;">1.5 Cooper · Steptronic</div>
+              </div>
+              <ul class="ap-car-specs">
+                <li class="ap-car-spec-tag">2021</li>
+                <li class="ap-car-spec-tag">38.200 km</li>
+                <li class="ap-car-spec-tag">Gasolina</li>
+              </ul>
+              <div class="ap-car-footer">
+                <div>
+                  <div class="ap-car-price">22.500 €</div>
+                  <div class="ap-text-muted" style="font-size: 0.76rem;">Precio cerrado · llave en mano</div>
+                </div>
+                <a href="formulario.html?vehiculo=MINI%20Cooper%20(22.500%20%E2%82%AC)" class="ap-btn ap-btn--primary ap-btn--sm">Comprar</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Vehículo 3: BMW 320d Touring -->
+          <article class="ap-car-card">
+            <div class="ap-car-media">
+              <img src="assets/images/a3a248ef1ca95030a6b6892ab3ed7fd4440060cc.jpg" alt="BMW 320d Touring M Sport Automático en stock en Barcelona">
+              <span class="ap-badge ap-car-badge-pos">EN BARCELONA</span>
+            </div>
+            <div class="ap-car-body">
+              <div>
+                <h3 class="ap-car-title">BMW 320d Touring</h3>
+                <div class="ap-text-secondary" style="font-size: 0.88rem;">M Sport · Automático</div>
+              </div>
+              <ul class="ap-car-specs">
+                <li class="ap-car-spec-tag">2020</li>
+                <li class="ap-car-spec-tag">74.800 km</li>
+                <li class="ap-car-spec-tag">Diésel</li>
+              </ul>
+              <div class="ap-car-footer">
+                <div>
+                  <div class="ap-car-price">31.900 €</div>
+                  <div class="ap-text-muted" style="font-size: 0.76rem;">Precio cerrado · llave en mano</div>
+                </div>
+                <a href="formulario.html?vehiculo=BMW%20320d%20Touring%20(31.900%20%E2%82%AC)" class="ap-btn ap-btn--primary ap-btn--sm">Comprar</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="ap-stock-foot">
+          <span class="ap-text-secondary">Revisados, matriculados y con 12 meses de garantía. Sin trámites pendientes.</span>
+          <a href="formulario.html?interes=Asesoramiento%20general" class="ap-btn ap-btn--secondary">Habla con un asesor</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN INTEGRADA · REVISIÓN IN SITU -->
+    <section id="revision-in-situ" class="ap-section ap-section--surface">
+      <div class="ap-container ap-split-grid">
+        <div class="ap-media-frame">
+          <img src="assets/images/3316f0415e0f65b4bbacf294e69b277e904431a0.jpg" alt="Revisión técnica in situ en Alemania de vehículo certificado por APCars">
+        </div>
+
+        <div>
+          <span class="ap-badge" style="margin-bottom: 1rem;">Peritaje en origen · Alemania</span>
+          <h2 class="ap-h2">Revisión in situ antes de dar el sí</h2>
+          <p class="ap-lead" style="margin-bottom: 1.25rem;">
+            Ningún vehículo viaja a Barcelona a ciegas. Desplazamos a un perito certificado al concesionario alemán para auditar física y electrónicamente la unidad antes de formalizar la compra.
+          </p>
+
+          <ul class="ap-feature-list">
+            <li class="ap-feature-item">
+              <span class="ap-feature-bullet">01</span>
+              <div>
+                <strong>Carrocería, chasis y micrómetro de pintura</strong>
+                <div class="ap-text-secondary" style="font-size: 0.88rem;">Comprobación panel por panel para descartar golpes estructurales, repintados ocultos o corrosión.</div>
+              </div>
+            </li>
+            <li class="ap-feature-item">
+              <span class="ap-feature-bullet">02</span>
+              <div>
+                <strong>Diagnosis OBD y kilometraje certificado</strong>
+                <div class="ap-text-secondary" style="font-size: 0.88rem;">Lectura completa de módulos electrónicos, libro digital oficial de fabricante y trazabilidad de bastidor.</div>
+              </div>
+            </li>
+            <li class="ap-feature-item">
+              <span class="ap-feature-bullet">03</span>
+              <div>
+                <strong>Prueba dinámica e informe multimedia</strong>
+                <div class="ap-text-secondary" style="font-size: 0.88rem;">Test en carretera de motor, transmisión y frenos con vídeo en alta definición enviado directamente a tu móvil.</div>
+              </div>
+            </li>
+          </ul>
+
+          <a href="formulario.html?interes=Asesoramiento%20general" class="ap-btn ap-btn--secondary">Solicitar ejemplo de peritaje</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · CALCULADORA DE COSTES -->
+    <section id="calculadora" class="ap-section">
+      <div class="ap-container">
+        <div class="ap-section-header">
+          <div class="ap-kicker">
+            <span class="ap-mono">02</span>
+            <span class="ap-kicker-line"></span>
+            <span>SI YA HAS ENCONTRADO TU COCHE</span>
+          </div>
+          <h2 class="ap-h2">Tu coche. Todas las cifras claras.</h2>
+          <p class="ap-lead" style="margin-bottom: 0;">
+            ¿Has visto un vehículo en Alemania? Calcula cuánto cuesta tenerlo en Barcelona, listo para conducir.
+          </p>
+        </div>
+
+        <div class="ap-calc-grid">
+          <!-- Panel izquierdo: Entradas -->
+          <div class="ap-panel">
+            <h3 class="ap-h3" style="margin-bottom: 1.25rem;">Calculadora de costes</h3>
+
+            <div class="ap-form">
+              <div class="ap-field">
+                <label for="calc-price-input" class="ap-label">Precio origen</label>
+                <div class="ap-input-group">
+                  <input id="calc-price-input" class="ap-input ap-mono" type="number" min="0" step="100" value="28000" placeholder="28000">
+                  <span class="ap-input-Addon">€</span>
+                </div>
+                <p class="ap-field-hint">Precio de compra en Alemania, IVA incluido.</p>
+              </div>
+
+              <div class="ap-field" style="position: relative;">
+                <label for="calc-model-input" class="ap-label">Modelo</label>
+                <div class="ap-input-group">
+                  <input id="calc-model-input" class="ap-input" type="text" list="ap-models-datalist" value="Mercedes-Benz C 200" placeholder="Selecciona o escribe un modelo">
+                  <button id="calc-model-toggle" type="button" class="ap-icon-action" aria-label="Mostrar modelos de referencia" title="Modelos habituales">⌄</button>
+                </div>
+                <datalist id="ap-models-datalist">
+                  <option value="Mercedes-Benz C 200"></option>
+                  <option value="Audi A3 Sportback"></option>
+                  <option value="BMW 320d Touring"></option>
+                  <option value="Volkswagen Golf 7"></option>
+                  <option value="Mercedes-Benz GLC 220d"></option>
+                  <option value="Audi Q5 S line"></option>
+                  <option value="BMW X3 xDrive20d"></option>
+                </datalist>
+
+                <div id="calc-model-menu" class="ap-dropdown-menu" role="menu">
+                  <button type="button" class="ap-model-opt" data-model="Mercedes-Benz C 200" data-price="28000">
+                    <span>Mercedes-Benz C 200</span><span class="ap-mono ap-text-muted">ref. 28.000 €</span>
+                  </button>
+                  <button type="button" class="ap-model-opt" data-model="Audi A3 Sportback" data-price="24500">
+                    <span>Audi A3 Sportback</span><span class="ap-mono ap-text-muted">ref. 24.500 €</span>
+                  </button>
+                  <button type="button" class="ap-model-opt" data-model="BMW 320d Touring" data-price="27900">
+                    <span>BMW 320d Touring</span><span class="ap-mono ap-text-muted">ref. 27.900 €</span>
+                  </button>
+                  <button type="button" class="ap-model-opt" data-model="Volkswagen Golf 7" data-price="16900">
+                    <span>Volkswagen Golf 7</span><span class="ap-mono ap-text-muted">ref. 16.900 €</span>
+                  </button>
+                  <button type="button" class="ap-model-opt" data-model="Mercedes-Benz GLC 220d" data-price="36500">
+                    <span>Mercedes-Benz GLC 220d</span><span class="ap-mono ap-text-muted">ref. 36.500 €</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="ap-field">
+                <label for="calc-url-input" class="ap-label">Enlace del anuncio <span class="ap-label-optional">(opcional)</span></label>
+                <div class="ap-input-group">
+                  <input id="calc-url-input" class="ap-input" type="url" placeholder="https://www.mobile.de/...">
+                  <a id="calc-url-open" href="https://www.mobile.de" target="_blank" rel="noopener noreferrer" class="ap-icon-action" aria-label="Abrir anuncio externo" title="Abrir anuncio">↗</a>
+                </div>
+              </div>
+
+              <p class="ap-field-hint">
+                La estimación se actualiza en tiempo real con los datos del vehículo. Validamos documentación, emisiones y fiscalidad antes de la compra.
+              </p>
+
+              <div>
+                <a href="formulario.html?interes=Ayuda%20con%20anuncio" class="ap-text-secondary" style="font-size: 0.88rem; text-decoration: underline; text-underline-offset: 4px;">
+                  ¿Necesitas ayuda con el anuncio? ↗
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel derecho: Desglose llave en mano -->
+          <div class="ap-panel">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;">
+              <h3 class="ap-h3" style="margin: 0;">Tu presupuesto de importación</h3>
+              <span class="ap-badge">Estimación</span>
+            </div>
+
+            <ul class="ap-breakdown-list">
+              <li class="ap-breakdown-row">
+                <div>
+                  <strong>Vehículo en origen</strong>
+                  <div id="calc-out-model" class="ap-text-secondary" style="font-size: 0.84rem;">Mercedes-Benz C 200 · IVA incluido</div>
+                </div>
+                <span id="calc-out-origin" class="ap-mono">28.000 €</span>
+              </li>
+              <li class="ap-breakdown-row">
+                <div>
+                  <strong>Transporte</strong>
+                  <div class="ap-text-secondary" style="font-size: 0.84rem;">Recogida en Alemania y transporte asegurado</div>
+                </div>
+                <span class="ap-mono">1.250 €</span>
+              </li>
+              <li class="ap-breakdown-row">
+                <div>
+                  <strong>ITV</strong>
+                  <div class="ap-text-secondary" style="font-size: 0.84rem;">Inspección técnica y ficha reducida</div>
+                </div>
+                <span class="ap-mono">210 €</span>
+              </li>
+              <li class="ap-breakdown-row">
+                <div>
+                  <strong>DGT</strong>
+                  <div class="ap-text-secondary" style="font-size: 0.84rem;">Tasas de matriculación y placas</div>
+                </div>
+                <span class="ap-mono">110 €</span>
+              </li>
+              <li class="ap-breakdown-row">
+                <div>
+                  <strong>Honorarios</strong>
+                  <div class="ap-text-secondary" style="font-size: 0.84rem;">Peritaje, gestión integral y acompañamiento</div>
+                </div>
+                <span class="ap-mono">1.490 €</span>
+              </li>
+            </ul>
+
+            <div class="ap-breakdown-total">
+              <div>
+                <strong>Total llave en mano</strong>
+                <div class="ap-text-secondary" style="font-size: 0.82rem;">IVA incluido · entrega en Barcelona</div>
+              </div>
+              <span id="calc-out-total" class="ap-total-amount">31.060 €</span>
+            </div>
+
+            <div class="ap-btn-group" style="margin-bottom: 1rem;">
+              <a id="calc-interest-btn" href="formulario.html?interes=Presupuesto%20Mercedes-Benz%20C%20200%20(31.060%20%E2%82%AC%20llave%20en%20mano)" class="ap-btn ap-btn--primary" style="flex: 1 1 180px;">Me interesa</a>
+              <button id="calc-reset-btn" type="button" class="ap-btn ap-btn--ghost" style="flex: 1 1 160px;">No me interesa</button>
+            </div>
+
+            <p class="ap-field-hint">
+              Ejemplo para vehículo usado de la UE, IVA pagado y emisiones ≤ 120 g/km: impuesto de matriculación 0 €. Sin aranceles. El importe definitivo se confirma tras revisar la ficha técnica.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · BÚSQUEDA A LA CARTA -->
+    <section id="busqueda-carta" class="ap-section ap-section--surface">
+      <div class="ap-container">
+        <div class="ap-section-header ap-section-header--between">
+          <div>
+            <div class="ap-kicker">
+              <span class="ap-mono">03</span>
+              <span class="ap-kicker-line"></span>
+              <span>SI AÚN NO HAS ELEGIDO</span>
+            </div>
+            <h2 class="ap-h2">Búsqueda a la carta</h2>
+            <p class="ap-text-secondary" style="margin: 0;">No tienes que encontrarlo todo. Solo saber lo que quieres.</p>
+          </div>
+          <span class="ap-badge">Selección por especialistas</span>
+        </div>
+
+        <div class="ap-sourcing-shell">
+          <div class="ap-sourcing-aside">
+            <img src="assets/images/7b6172afa7b326a412ffc1262fe520ae51577d05.jpg" alt="Interior de alta gama de vehículo alemán seleccionado a la carta">
+            <span class="ap-mono" style="font-size: 0.75rem; color: var(--badge-text); margin-bottom: 0.5rem;">TAN EXIGENTES COMO TÚ.</span>
+            <h3 class="ap-h3">El coche que imaginas. La selección que mereces.</h3>
+            <p class="ap-text-secondary" style="margin: 0; font-size: 0.92rem;">
+              Accedemos al mercado oficial alemán para encontrar y verificar la unidad exacta que encaja contigo.
+            </p>
+          </div>
+
+          <div class="ap-sourcing-body">
+            <div>
+              <h3 class="ap-h3">Cuéntanos tu próximo destino.</h3>
+              <p class="ap-text-secondary" style="margin: 0; font-size: 0.92rem;">
+                Definimos tus prioridades, filtramos el mercado y te presentamos una selección verificada. Tú tienes la última palabra.
+              </p>
+            </div>
+
+            <div class="ap-form-row">
+              <div class="ap-field">
+                <label for="home-search-model" class="ap-label">¿Qué modelo buscas?</label>
+                <input id="home-search-model" class="ap-input" type="text" placeholder="Ej: Audi A3 Sportback">
+              </div>
+              <div class="ap-field">
+                <label for="home-search-budget" class="ap-label">Presupuesto máximo (€)</label>
+                <input id="home-search-budget" class="ap-input" type="text" inputmode="numeric" placeholder="Ej: 30.000">
+              </div>
+            </div>
+
+            <div class="ap-field">
+              <span class="ap-label">Tus imprescindibles</span>
+              <div class="ap-chips" role="group" aria-label="Requisitos imprescindibles">
+                <button type="button" class="ap-chip is-active" data-chip="Automático" aria-pressed="true">Automático</button>
+                <button type="button" class="ap-chip is-active" data-chip="Desde 2020" aria-pressed="true">Desde 2020</button>
+                <button type="button" class="ap-chip is-active" data-chip="Menos de 60.000 km" aria-pressed="true">Menos de 60.000 km</button>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: auto; padding-top: 0.5rem;">
+              <a id="home-search-cta" href="busqueda-a-la-carta.html" class="ap-btn ap-btn--primary">Encontrad mi coche ↗</a>
+              <span class="ap-field-hint">Primera propuesta en 48 h laborables. Sin compromiso de compra.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · ÁREA PRIVADA · RASTREO GPS -->
+    <section id="area-privada" class="ap-section">
+      <div class="ap-container">
+        <div class="ap-section-header ap-section-header--between">
+          <div>
+            <div class="ap-kicker">
+              <span class="ap-mono">04</span>
+              <span class="ap-kicker-line"></span>
+              <span>ÁREA PRIVADA · RASTREO GPS</span>
+            </div>
+            <h2 class="ap-h2">Tu importación, bajo control.</h2>
+            <p class="ap-text-secondary" style="margin: 0;">Desde la firma hasta las llaves. Cada etapa, en un solo lugar.</p>
+          </div>
+          <span class="ap-badge">● Conexión segura</span>
+        </div>
+
+        <div class="ap-priv-shell">
+          <!-- Barra superior de navegación privada + Perfil -->
+          <div class="ap-priv-topbar">
+            <div class="ap-priv-tabs">
+              <span class="ap-priv-tab is-active">Mi importación</span>
+              <a href="documentacion-del-vehiculo.html" class="ap-priv-tab">Documentación</a>
+              <a href="#mi-asesor-bar" class="ap-priv-tab">Mi asesora</a>
+            </div>
+
+            <div class="ap-profile-wrap">
+              <button id="priv-profile-btn" type="button" class="ap-profile-trigger" aria-expanded="false" aria-controls="priv-profile-menu">
+                <div>
+                  <div id="priv-user-greeting" style="font-size: 0.88rem; font-weight: 600;">Hola, Alejandro</div>
+                  <div class="ap-mono ap-text-muted" style="font-size: 0.72rem;">EXP. APC-2026-084</div>
+                </div>
+                <span id="priv-user-initials" class="ap-avatar">AM</span>
+              </button>
+
+              <div id="priv-profile-menu" class="ap-profile-menu" role="menu">
+                <div style="padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border-color); margin-bottom: 0.35rem;">
+                  <div style="font-size: 0.8rem; font-weight: 600; color: var(--text-primary);">Cliente Verificado</div>
+                  <div class="ap-mono ap-text-muted" style="font-size: 0.72rem;">EXP. APC-2026-084</div>
+                </div>
+                <a href="documentacion-del-vehiculo.html">Documentación legal (PDF)</a>
+                <a href="formulario.html?interes=Consulta%20a%20mi%20asesora%20Marta">Contactar con mi asesora Marta</a>
+                <a id="priv-logout-btn" href="inicio-de-sesion.html">Cerrar sesión / Cambiar cuenta</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Estado activo -->
+          <div class="ap-priv-banner">
+            <div>
+              <strong style="font-size: 1.05rem;">Tu Mercedes ya está en camino.</strong>
+              <div class="ap-text-secondary" style="font-size: 0.86rem;">Múnich, Alemania → Barcelona, España · Transporte asegurado</div>
+            </div>
+            <div style="display: inline-flex; align-items: center; gap: 0.55rem; font-family: var(--font-mono); font-size: 0.78rem; color: #86efac;">
+              <span class="ap-live-dot"></span>
+              <span>GPS en vivo · actualizado hace 2 min</span>
+            </div>
+          </div>
+
+          <!-- Mapa GPS + Ficha vehículo cliente -->
+          <div class="ap-gps-grid">
+            <div id="gps-map-box" class="ap-gps-map">
+              <div class="ap-gps-toolbar-top" role="group" aria-label="Modo de vista del mapa">
+                <button id="gps-mode-map" type="button" class="ap-map-mode-btn is-active">Mapa</button>
+                <button id="gps-mode-sat" type="button" class="ap-map-mode-btn">Satélite</button>
+              </div>
+
+              <div id="gps-map-canvas" class="ap-gps-canvas">
+                <svg class="ap-gps-svg" viewBox="0 0 720 460" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa de seguimiento GPS desde Múnich hasta Barcelona pasando por Lyon">
+                  <!-- Retícula técnica -->
+                  <g stroke="rgba(148,181,255,0.06)" stroke-width="1">
+                    <line x1="0" y1="90" x2="720" y2="90" />
+                    <line x1="0" y1="180" x2="720" y2="180" />
+                    <line x1="0" y1="270" x2="720" y2="270" />
+                    <line x1="0" y1="360" x2="720" y2="360" />
+                    <line x1="140" y1="0" x2="140" y2="460" />
+                    <line x1="280" y1="0" x2="280" y2="460" />
+                    <line x1="420" y1="0" x2="420" y2="460" />
+                    <line x1="560" y1="0" x2="560" y2="460" />
+                  </g>
+
+                  <!-- Siluetas cartográficas Europa Occidental -->
+                  <path class="ap-map-land" d="M44 318L96 306L154 316L184 334L224 340L256 362L278 386L250 408L222 426L194 448L142 452L82 440L44 422L28 382L44 318Z" />
+                  <path class="ap-map-land" d="M174 176L216 182L244 164L286 172L328 184L362 208L374 238L364 278L352 316L324 338L286 346L256 362L224 340L192 312L178 262L160 232L174 176Z" />
+                  <path class="ap-map-land" d="M358 52L406 46L458 58L484 96L492 146L478 186L442 202L402 198L362 208L338 176L344 122L358 52Z" />
+                  <path class="ap-map-land" d="M362 208L402 198L442 202L456 228L422 246L374 238L362 208Z" />
+                  <path class="ap-map-land" d="M422 246L466 234L504 268L528 322L552 366L532 388L498 352L464 312L432 276L422 246Z" />
+                  <path class="ap-map-land" d="M484 96L548 92L596 132L584 196L524 214L478 186L492 146L484 96Z" />
+
+                  <!-- Etiquetas geográficas -->
+                  <g fill="#717d8d" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1.2">
+                    <text x="386" y="116">ALEMANIA</text>
+                    <text x="236" y="246">FRANCIA</text>
+                    <text x="110" y="388">ESPAÑA</text>
+                    <text x="384" y="226">SUIZA</text>
+                    <text x="468" y="302">ITALIA</text>
+                    <text x="304" y="424">MAR MEDITERRÁNEO</text>
+                  </g>
+
+                  <!-- Ciudades secundarias -->
+                  <g fill="#a2aab8" font-family="Inter, sans-serif" font-size="11">
+                    <circle cx="252" cy="198" r="2.5" fill="#717d8d" />
+                    <text x="260" y="202">París</text>
+                    <circle cx="388" cy="158" r="2.5" fill="#717d8d" />
+                    <text x="332" y="156">Stuttgart</text>
+                    <circle cx="294" cy="336" r="2.5" fill="#717d8d" />
+                    <text x="302" y="340">Montpellier</text>
+                    <circle cx="136" cy="406" r="2.5" fill="#717d8d" />
+                    <text x="144" y="410">Madrid</text>
+                  </g>
+
+                  <!-- Ruta completada: Múnich -> Lyon -->
+                  <path d="M446 168 C 412 184, 366 218, 326 266" stroke="#2864ff" stroke-width="3.5" stroke-linecap="round" />
+
+                  <!-- Ruta prevista: Lyon -> Barcelona -->
+                  <path d="M326 266 C 298 304, 278 338, 248 368" stroke="#94b5ff" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round" />
+
+                  <!-- Origen: Múnich -->
+                  <circle cx="446" cy="168" r="5" fill="#101215" stroke="#94b5ff" stroke-width="2.5" />
+                  <rect x="456" y="152" width="118" height="24" rx="5" fill="rgba(11,13,16,0.88)" stroke="#303640" />
+                  <text x="465" y="168" fill="#f5f7fa" font-family="Inter, sans-serif" font-size="11" font-weight="500">Múnich · Recogida</text>
+
+                  <!-- Destino: Barcelona -->
+                  <circle cx="248" cy="368" r="5.5" fill="#101215" stroke="#f5f7fa" stroke-width="2.5" />
+                  <rect x="164" y="356" width="74" height="24" rx="5" fill="rgba(11,13,16,0.88)" stroke="#303640" />
+                  <text x="174" y="372" fill="#f5f7fa" font-family="Inter, sans-serif" font-size="11" font-weight="600">Barcelona</text>
+
+                  <!-- Posición actual en vivo: Lyon -->
+                  <circle cx="326" cy="266" r="14" fill="rgba(40,100,255,0.24)" />
+                  <circle cx="326" cy="266" r="6" fill="#2864ff" stroke="#ffffff" stroke-width="2" />
+                  <g transform="translate(342, 244)">
+                    <rect width="178" height="42" rx="7" fill="rgba(11,13,16,0.94)" stroke="#2864ff" />
+                    <text x="10" y="17" fill="#f5f7fa" font-family="Inter, sans-serif" font-size="11" font-weight="600">En tránsito · Lyon, Francia</text>
+                    <text x="10" y="33" fill="#94b5ff" font-family="IBM Plex Mono, monospace" font-size="9.5">Hace 2 min · A7 dirección sur</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="ap-gps-legend">
+                <span><strong style="color: #2864ff;">━━</strong> Recorrido</span>
+                <span><strong style="color: #94b5ff;">╌╌</strong> Ruta prevista</span>
+                <span>100 km ━</span>
+              </div>
+
+              <div class="ap-gps-controls" aria-label="Controles de zoom del mapa">
+                <button id="gps-zoom-in" type="button" class="ap-map-ctrl-btn" aria-label="Acercar mapa" title="Acercar">+</button>
+                <button id="gps-zoom-out" type="button" class="ap-map-ctrl-btn" aria-label="Alejar mapa" title="Alejar">−</button>
+                <button id="gps-recenter" type="button" class="ap-map-ctrl-btn" aria-label="Centrar ruta" title="Centrar ruta">⌖</button>
+              </div>
+            </div>
+
+            <!-- Tarjeta del vehículo del cliente -->
+            <aside class="ap-vehicle-card" style="display: flex; flex-direction: column;">
+              <div class="ap-vehicle-photo" style="position: relative;">
+                <img src="assets/images/ec2d53fc03281f102b5888dd5b34e9ce56d24b49.jpg" alt="Mercedes-Benz C 200 AMG Line gris grafito del cliente en importación">
+                <span class="ap-badge" style="position: absolute; top: 0.75rem; left: 0.75rem;">TU VEHÍCULO</span>
+              </div>
+
+              <div class="ap-vehicle-details" style="flex: 1;">
+                <div>
+                  <h3 class="ap-h3" style="margin-bottom: 0.2rem;">Mercedes-Benz C 200</h3>
+                  <div class="ap-text-secondary" style="font-size: 0.88rem;">AMG Line · 2021 · Gris grafito</div>
+                </div>
+
+                <div style="padding: 0.85rem 1rem; border-radius: var(--radius-sm); background-color: var(--bg-elevated); border: 1px solid var(--border-color);">
+                  <div class="ap-meta-label">Entrega estimada en concesionario</div>
+                  <div class="ap-mono" style="font-size: 0.98rem; font-weight: 600; color: var(--badge-text); margin-top: 0.2rem;">12 de diciembre de 2026</div>
+                </div>
+
+                <div class="ap-vehicle-meta-grid">
+                  <div class="ap-meta-item">
+                    <span class="ap-meta-value">640 km</span>
+                    <span class="ap-meta-label">hasta Barcelona</span>
+                  </div>
+                  <div class="ap-meta-item">
+                    <span class="ap-meta-value">100 %</span>
+                    <span class="ap-meta-label">transporte asegurado</span>
+                  </div>
+                </div>
+
+                <div style="margin-top: auto; padding-top: 0.5rem;">
+                  <a href="documentacion-del-vehiculo.html" class="ap-btn ap-btn--secondary ap-btn--full">Ver documentación →</a>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          <!-- Cronología coherente -->
+          <div>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.85rem; flex-wrap: wrap;">
+              <strong style="font-size: 0.95rem;">El recorrido de tu coche</strong>
+              <span class="ap-badge">ETAPA 2 DE 4</span>
+            </div>
+
+            <div class="ap-timeline-grid">
+              <div class="ap-timeline-step is-done">
+                <div style="font-weight: 600; font-size: 0.9rem;">1. Compra y Peritaje</div>
+                <div class="ap-mono" style="font-size: 0.78rem; color: #86efac; margin-top: 0.25rem;">Completado · 7 dic 2026</div>
+              </div>
+              <div class="ap-timeline-step is-current">
+                <div style="font-weight: 600; font-size: 0.9rem;">2. Tránsito GPS en vivo</div>
+                <div class="ap-mono" style="font-size: 0.78rem; color: var(--badge-text); margin-top: 0.25rem;">En curso · 10 dic · Lyon</div>
+              </div>
+              <div class="ap-timeline-step">
+                <div style="font-weight: 600; font-size: 0.9rem;">3. ITV y Homologación</div>
+                <div class="ap-mono ap-text-muted" style="font-size: 0.78rem; margin-top: 0.25rem;">Programado · 11 dic 2026</div>
+              </div>
+              <div class="ap-timeline-step">
+                <div style="font-weight: 600; font-size: 0.9rem;">4. Entrega en concesionario</div>
+                <div class="ap-mono ap-text-muted" style="font-size: 0.78rem; margin-top: 0.25rem;">Prevista · 12 dic, Barcelona</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Barra de Asesora Marta -->
+          <div id="mi-asesor-bar" class="ap-advisor-bar">
+            <div style="display: flex; align-items: center; gap: 0.85rem;">
+              <span class="ap-avatar">MR</span>
+              <div>
+                <strong>Marta, tu asesora APCars, te acompaña hasta la entrega.</strong>
+                <div class="ap-text-secondary" style="font-size: 0.84rem;">Atención directa para cualquier consulta sobre documentación o llegada del transporte.</div>
+              </div>
+            </div>
+            <a href="formulario.html?interes=Consulta%20a%20mi%20asesora%20Marta" class="ap-btn ap-btn--primary ap-btn--sm">Escribir a mi asesora</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="ap-footer">
+    <div class="ap-container">
+      <div class="ap-footer-top">
+        <div>
+          <a href="index.html" class="ap-brand" aria-label="APCars Inicio" style="margin-bottom: 0.75rem;">
+            <span><strong>AP</strong><span style="font-weight: 400;">Cars</span><span class="ap-brand-dot"></span></span>
+          </a>
+          <p style="margin: 0 0 0.4rem; font-weight: 500; color: var(--text-primary);">La tranquilidad también viene de serie.</p>
+          <p class="ap-text-secondary" style="margin: 0; font-size: 0.88rem;">
+            Consultoría premium de importación de vehículos. De Alemania a Barcelona, con todo resuelto.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="ap-footer-title">Hablemos de tu próximo coche</h3>
+          <ul class="ap-footer-list">
+            <li><a href="mailto:hola@apcars.es" class="ap-mono">hola@apcars.es</a></li>
+            <li><a href="tel:+34935952420" class="ap-mono">+34 93 595 24 20</a></li>
+            <li>Barcelona · Visitas con cita previa</li>
+            <li>Lunes a viernes · 09:00–18:00 h</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="ap-footer-title">Explora APCars</h3>
+          <ul class="ap-footer-list">
+            <li><a href="#stock">Vehículos en stock</a></li>
+            <li><a href="#revision-in-situ">Revisión in situ</a></li>
+            <li><a href="#calculadora">Calculadora de costes</a></li>
+            <li><a href="#busqueda-carta">Búsqueda a la carta</a></li>
+            <li><a href="inicio-de-sesion.html">Acceso Clientes</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ap-footer-bottom">
+        <span>© 2026 APCars. Todos los derechos reservados.</span>
+        <div class="ap-legal-links">
+          <button type="button" class="ap-legal-trigger" data-legal="aviso">Aviso legal</button>
+          <button type="button" class="ap-legal-trigger" data-legal="privacidad">Privacidad</button>
+          <button type="button" class="ap-legal-trigger" data-legal="cookies">Cookies</button>
+        </div>
+        <span class="ap-mono">ALEMANIA → BARCELONA</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL LEGAL OSCURO -->
+  <div id="ap-legal-modal" class="ap-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="ap-legal-title">
+    <div class="ap-modal-dialog">
+      <div class="ap-modal-header">
+        <h3 id="ap-legal-title" class="ap-modal-title">Aviso Legal</h3>
+        <button id="ap-legal-close" type="button" class="ap-modal-close" aria-label="Cerrar ventana legal">✕</button>
+      </div>
+      <div id="ap-legal-body" class="ap-modal-body"></div>
+      <div class="ap-modal-footer">
+        <button id="ap-legal-accept" type="button" class="ap-btn ap-btn--primary ap-btn--sm">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVIDAD COMPLETA -->
+  <script>
+    (function () {
+      // 0. Menú móvil responsive
+      const navToggle = document.getElementById('ap-nav-toggle');
+      const navMenu = document.getElementById('ap-nav-menu');
+      if (navToggle && navMenu) {
+        navToggle.addEventListener('click', function () {
+          const isOpen = navMenu.classList.toggle('is-open');
+          navToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+        navMenu.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            navMenu.classList.remove('is-open');
+            navToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // 1. Calculadora de costes en tiempo real (formato español)
+      const FIXED_COSTS = 1250 + 210 + 110 + 1490; // 3.060 €
+      const priceInput = document.getElementById('calc-price-input');
+      const modelInput = document.getElementById('calc-model-input');
+      const modelToggle = document.getElementById('calc-model-toggle');
+      const modelMenu = document.getElementById('calc-model-menu');
+      const urlInput = document.getElementById('calc-url-input');
+      const urlOpen = document.getElementById('calc-url-open');
+      const outModel = document.getElementById('calc-out-model');
+      const outOrigin = document.getElementById('calc-out-origin');
+      const outTotal = document.getElementById('calc-out-total');
+      const interestBtn = document.getElementById('calc-interest-btn');
+      const resetBtn = document.getElementById('calc-reset-btn');
+
+      function formatEUR(value) {
+        const clean = Math.max(0, Math.round(Number(value) || 0));
+        return clean.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' €';
+      }
+
+      function updateCalculator() {
+        if (!priceInput) return;
+        const originVal = Math.max(0, Number(priceInput.value) || 0);
+        const modelVal = (modelInput && modelInput.value.trim()) ? modelInput.value.trim() : 'Vehículo seleccionado';
+        const totalVal = originVal + FIXED_COSTS;
+
+        if (outModel) outModel.textContent = modelVal + ' · IVA incluido';
+        if (outOrigin) outOrigin.textContent = formatEUR(originVal);
+        if (outTotal) outTotal.textContent = formatEUR(totalVal);
+
+        if (interestBtn) {
+          const interesMsg = 'Presupuesto ' + modelVal + ' (' + formatEUR(totalVal) + ' llave en mano)';
+          interestBtn.href = 'formulario.html?interes=' + encodeURIComponent(interesMsg);
+        }
+
+        if (urlOpen && urlInput) {
+          const rawUrl = urlInput.value.trim();
+          urlOpen.href = rawUrl
+            ? (/^https?:\/\//i.test(rawUrl) ? rawUrl : 'https://' + rawUrl)
+            : 'https://www.mobile.de';
+        }
+      }
+
+      if (priceInput) priceInput.addEventListener('input', updateCalculator);
+      if (modelInput) modelInput.addEventListener('input', updateCalculator);
+      if (urlInput) urlInput.addEventListener('input', updateCalculator);
+
+      if (modelToggle && modelMenu) {
+        modelToggle.addEventListener('click', function (e) {
+          e.stopPropagation();
+          modelMenu.classList.toggle('is-open');
+        });
+        document.querySelectorAll('.ap-model-opt').forEach(function (opt) {
+          opt.addEventListener('click', function () {
+            if (modelInput) modelInput.value = opt.dataset.model || '';
+            if (priceInput && opt.dataset.price) priceInput.value = opt.dataset.price;
+            modelMenu.classList.remove('is-open');
+            updateCalculator();
+          });
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          if (priceInput) priceInput.value = '28000';
+          if (modelInput) modelInput.value = 'Mercedes-Benz C 200';
+          if (urlInput) urlInput.value = '';
+          updateCalculator();
+        });
+      }
+
+      updateCalculator();
+
+      // 2. Búsqueda a la carta: chips alternables y paso de parámetros por URL
+      const chips = document.querySelectorAll('#busqueda-carta .ap-chip');
+      const searchCta = document.getElementById('home-search-cta');
+      const searchModel = document.getElementById('home-search-model');
+      const searchBudget = document.getElementById('home-search-budget');
+
+      function syncSearchHref() {
+        if (!searchCta) return;
+        const params = new URLSearchParams();
+        if (searchModel && searchModel.value.trim()) {
+          params.set('modelo', searchModel.value.trim());
+        }
+        if (searchBudget && searchBudget.value.trim()) {
+          params.set('presupuesto', searchBudget.value.trim());
+        }
+        const selectedChips = Array.from(chips)
+          .filter(function (chip) { return chip.classList.contains('is-active'); })
+          .map(function (chip) { return chip.dataset.chip; });
+
+        params.set('imprescindibles', selectedChips.join(', '));
+
+        const qs = params.toString();
+        searchCta.href = qs ? ('busqueda-a-la-carta.html?' + qs) : 'busqueda-a-la-carta.html';
+      }
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          const active = chip.classList.toggle('is-active');
+          chip.setAttribute('aria-pressed', String(active));
+          syncSearchHref();
+        });
+      });
+
+      if (searchModel) searchModel.addEventListener('input', syncSearchHref);
+      if (searchBudget) searchBudget.addEventListener('input', syncSearchHref);
+      if (searchCta) searchCta.addEventListener('click', syncSearchHref);
+      syncSearchHref();
+
+      // 3. Área privada: perfil desplegable + lectura de sesión
+      const profileBtn = document.getElementById('priv-profile-btn');
+      const profileMenu = document.getElementById('priv-profile-menu');
+      const greetingEl = document.getElementById('priv-user-greeting');
+      const initialsEl = document.getElementById('priv-user-initials');
+      const logoutBtn = document.getElementById('priv-logout-btn');
+
+      try {
+        const savedUser = sessionStorage.getItem('apcars_user');
+        if (savedUser && greetingEl) {
+          greetingEl.textContent = 'Hola, ' + savedUser;
+          if (initialsEl) {
+            const parts = savedUser.trim().split(/\s+/).filter(Boolean);
+            initialsEl.textContent = parts.length > 1
+              ? (parts[0][0] + parts[1][0]).toUpperCase()
+              : savedUser.slice(0, 2).toUpperCase();
+          }
+        }
+      } catch (_) {}
+
+      if (profileBtn && profileMenu) {
+        profileBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const open = profileMenu.classList.toggle('is-open');
+          profileBtn.setAttribute('aria-expanded', String(open));
+        });
+      }
+
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', function () {
+          try {
+            sessionStorage.removeItem('apcars_user');
+            sessionStorage.removeItem('apcars_session');
+          } catch (_) {}
+        });
+      }
+
+      document.addEventListener('click', function () {
+        if (modelMenu) modelMenu.classList.remove('is-open');
+        if (profileMenu) {
+          profileMenu.classList.remove('is-open');
+          if (profileBtn) profileBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      // 4. Mapa GPS interactivo (Mapa/Satélite, zoom +, zoom -, centrar)
+      const mapBox = document.getElementById('gps-map-box');
+      const mapCanvas = document.getElementById('gps-map-canvas');
+      const btnMap = document.getElementById('gps-mode-map');
+      const btnSat = document.getElementById('gps-mode-sat');
+      const btnZoomIn = document.getElementById('gps-zoom-in');
+      const btnZoomOut = document.getElementById('gps-zoom-out');
+      const btnRecenter = document.getElementById('gps-recenter');
+      let zoomLevel = 1;
+
+      function applyMapZoom() {
+        if (mapCanvas) {
+          mapCanvas.style.transform = 'scale(' + zoomLevel.toFixed(2) + ')';
+        }
+      }
+
+      if (btnMap && btnSat && mapBox) {
+        btnMap.addEventListener('click', function () {
+          mapBox.classList.remove('is-satellite');
+          btnMap.classList.add('is-active');
+          btnSat.classList.remove('is-active');
+        });
+        btnSat.addEventListener('click', function () {
+          mapBox.classList.add('is-satellite');
+          btnSat.classList.add('is-active');
+          btnMap.classList.remove('is-active');
+        });
+      }
+
+      if (btnZoomIn) {
+        btnZoomIn.addEventListener('click', function () {
+          zoomLevel = Math.min(1.6, zoomLevel + 0.15);
+          applyMapZoom();
+        });
+      }
+
+      if (btnZoomOut) {
+        btnZoomOut.addEventListener('click', function () {
+          zoomLevel = Math.max(0.85, zoomLevel - 0.15);
+          applyMapZoom();
+        });
+      }
+
+      if (btnRecenter) {
+        btnRecenter.addEventListener('click', function () {
+          zoomLevel = 1;
+          applyMapZoom();
+        });
+      }
+
+      // 5. Modales legales del footer (Aviso legal, Privacidad, Cookies)
+      const legalDocs = {
+        aviso: {
+          title: 'Aviso Legal · APCars',
+          html: '<h4>Titularidad y actividad</h4><p><strong>APCars Consultoría Automotriz S.L.</strong>, con sede operativa en Barcelona (España), correo <a href="mailto:hola@apcars.es">hola@apcars.es</a> y teléfono <a href="tel:+34935952420">+34 93 595 24 20</a>, presta servicios integrales de búsqueda, peritaje técnico en origen, transporte internacional asegurado, homologación ITV y matriculación de vehículos procedentes de la Unión Europea.</p><h4>Condiciones de uso</h4><p>Los importes mostrados en la calculadora constituyen estimaciones orientativas basadas en vehículos con IVA deducible o abonado en origen y emisiones estándar. El presupuesto cerrado llave en mano se entrega tras verificar el bastidor y la ficha técnica oficial.</p>'
+        },
+        privacidad: {
+          title: 'Política de Privacidad',
+          html: '<h4>Protección de datos personales (RGPD)</h4><p>De conformidad con el Reglamento (UE) 2016/679 (RGPD) y la LOPDGDD 3/2018, los datos facilitados en los formularios de contacto, búsqueda a la carta y área privada se tratan únicamente para gestionar tu solicitud de asesoramiento, compra o seguimiento de importación.</p><h4>Derechos del interesado</h4><p>No cedemos datos a terceros con fines comerciales. Puedes ejercer en cualquier momento tus derechos de acceso, rectificación, supresión, oposición y portabilidad escribiendo a <a href="mailto:hola@apcars.es">hola@apcars.es</a>.</p>'
+        },
+        cookies: {
+          title: 'Política de Cookies',
+          html: '<h4>Uso exclusivo de almacenamiento técnico</h4><p>Esta plataforma utiliza únicamente almacenamiento técnico esencial de sesión (<code>sessionStorage</code>) para recordar tu acceso en el área privada del cliente y mantener tus preferencias activas durante la navegación.</p><p>No utilizamos cookies publicitarias, perfiles de seguimiento ni rastreadores invasivos de terceros.</p>'
+        }
+      };
+
+      const legalModal = document.getElementById('ap-legal-modal');
+      const legalTitle = document.getElementById('ap-legal-title');
+      const legalBody = document.getElementById('ap-legal-body');
+      const legalClose = document.getElementById('ap-legal-close');
+      const legalAccept = document.getElementById('ap-legal-accept');
+
+      function closeLegalModal() {
+        if (!legalModal) return;
+        legalModal.classList.remove('is-open');
+        legalModal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('ap-modal-open');
+      }
+
+      document.querySelectorAll('.ap-legal-trigger').forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          const doc = legalDocs[trigger.dataset.legal];
+          if (!doc || !legalModal) return;
+          legalTitle.textContent = doc.title;
+          legalBody.innerHTML = doc.html;
+          legalModal.classList.add('is-open');
+          legalModal.setAttribute('aria-hidden', 'false');
+          document.body.classList.add('ap-modal-open');
+        });
+      });
+
+      if (legalClose) legalClose.addEventListener('click', closeLegalModal);
+      if (legalAccept) legalAccept.addEventListener('click', closeLegalModal);
+      if (legalModal) {
+        legalModal.addEventListener('click', function (e) {
+          if (e.target === legalModal) closeLegalModal();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeLegalModal();
+      });
+    })();
+  </script>
+</body>
+</html>
